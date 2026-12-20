@@ -1,6 +1,7 @@
 *
 !/.gitignore
 !/.gitattributes
+!/.mailmap
 !/README.md
 !/NOTICE.md
 !/CHANGELOG.md
