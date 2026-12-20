@@ -1,6 +1,6 @@
 # Days Gone DLSS · Display Edition
 
-An unofficial fork of [**Bustanity’s Days Gone DLSS 1.7.2**](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477), developed under the direction of [**MangoHedi-cmyk**](https://github.com/MangoHedi-cmyk) with implementation assistance from **OpenAI Codex**.
+An unofficial fork of [**Bustanity’s Days Gone DLSS 1.7.2**](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477), developed under the direction of [**MangoHedi-cmyk**](https://github.com/MangoHedi-cmyk) with implementation assistance from [**OpenAI Codex**](https://github.com/codex).
 
 Bustanity built the DLSS, DLAA, Frame Generation, Reflex and motion-vector integration. This fork brings the controls into **Options → Display**, adds a sharpness slider and separate Reflex settings, and offers a RenoDX-compatible edition.
 
