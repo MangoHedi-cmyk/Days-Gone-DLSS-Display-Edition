@@ -32,58 +32,63 @@ def sha(data):
 
 def instructions(edition):
     extra = (
-        "Also required separately: Days Gone RenoDX by OopyDoopy.\n"
-        "https://github.com/OopyDoopy/renodx/releases/tag/snapshot\n"
-        "Use exactly one renodx-daysgone.addon64. The snapshot can change.\n"
-        "Tested version 0.2026.1214.920 with SHA-256\n"
-        "4B2D59AE350779DBE8A2A059F19B16297926000787EC8EA51A33859DB6A7405F"
-        if edition == "RenoDX" else
-        "For the game's own SDR and HDR processing. If you have an active\n"
-        "Days Gone RenoDX add-on, choose the RenoDX edition instead."
+        "\n   RENODX EDITION ONLY\n"
+        "   Use Days Gone RenoDX 0.2026.1214.0920. Put one copy of\n"
+        "   renodx-daysgone.addon64 in the same game folder. Download it here\n"
+        "   https://github.com/OopyDoopy/renodx/releases/download/snapshot/renodx-daysgone.addon64\n"
+        if edition == "RenoDX" else ""
     )
     return f"""Days Gone DLSS | {edition} edition | {TAG}
-Steam 1.13 build 19221447 | Windows x64 | NVIDIA RTX
+Steam 1.13 build 19221447 | 64-bit Windows | GeForce RTX
+Includes DLSS and Frame Generation 310.9.16 and Streamline 2.14.16.
 
-Original Days Gone DLSS 1.7.2 by Bustanity. Copyright (c) 2026 Bustanity.
-https://github.com/teemupynnonen/days-gone-dlss
-This is an unofficial modification. See Licenses/LICENSE for the original
-MIT license. Bustanity implemented the game's DLSS, DLAA, Frame Generation,
-Reflex and motion-vector integration. Display Edition extends it with
-in-game controls, separate Reflex modes, UI opacity and RenoDX support.
+An unofficial fork of Bustanity's Days Gone DLSS 1.7.2, developed under
+the direction of MangoHedi-cmyk with implementation assistance from
+OpenAI Codex. Original project at https://github.com/teemupynnonen/days-gone-dlss
+Copyright (c) 2026 Bustanity. See Licenses/LICENSE and Runtime-Terms.txt.
 
-READ FIRST
-Read Runtime-Terms.txt and the applicable licenses in Licenses before use.
-Open Guide.html in your browser for all controls and troubleshooting.
+1. FIND THE GAME FOLDER
+   Close Days Gone. In your Steam Library, right-click Days Gone.
+   Choose Manage > Browse local files. Open BendGame\\Binaries\\Win64.
+   Leave the folder containing DaysGone.exe open.
 
-REQUIRED SEPARATELY
-ReShade with full add-on support (tested with 6.9.1)
-https://reshade.me/#download
-Select DaysGone.exe and DirectX 10/11/12. Keep an existing full install.
+2. INSTALL RESHADE
+   Use ReShade 6.9.1 with full add-on support. If you already have this
+   version installed for Days Gone, continue to step 3.
+   https://reshade.me/downloads/ReShade_Setup_6.9.1_Addon.exe
+   Run the installer. Select DaysGone.exe, choose DirectX 10/11/12
+   and finish the installation.
+
+3. COPY THE FILES
+   Right-click the ZIP and choose Extract All. Open the extracted Win64
+   folder. Copy all nine files inside it into the folder from step 1.
+   DaysGoneDLSS.addon64 and DaysGone.exe should be beside each other.
+   When updating, keep your own DaysGoneDLSS.ini to retain your settings.
 {extra}
+4. START THE GAME
+   Launch through Steam. Open Options > Display and scroll below Apply.
+   Choose DLAA for native resolution or Quality for upscaling.
+   Changes save automatically. F7 shows your available modes.
 
-Use a current NVIDIA driver. For Frame Generation, enable Windows hardware-
-accelerated GPU scheduling. RTX 40 supports 2x and RTX 50 up to 6x, subject
-to driver support. Check F7 for your system's limit.
+   For Frame Generation, turn on Hardware-accelerated GPU scheduling
+   in Windows and restart your PC if you changed it. Choose 1x for off,
+   2x on RTX 40 or a supported mode up to 6x on RTX 50.
 
-INCLUDED
-DaysGoneDLSS.addon64, clean settings and seven NVIDIA runtime DLLs.
-DLSS 310.9.16 and Streamline 2.14.16 are included for this mod.
-Motion vectors are handled internally. No separate shader pack is needed.
-
-INSTALL
-1. Exit Days Gone. Back up files with matching names outside the game.
-2. Copy the contents of Win64 beside BendGame\\Binaries\\Win64\\DaysGone.exe.
-   Keep your INI when updating to preserve your settings. Use one edition.
-3. Launch through Steam. Open Options > Display. Scroll below Apply.
-   Use F7 for diagnostics. Close menus before checking Frame Generation.
-4. For FG Preset B, see Guide.html. The mod leaves driver settings alone.
-
-An exit crash in nvngx_dlssg.dll occurred in earlier builds. The fix is
-unconfirmed. See Guide.html for logs, switching editions and removal.
-
-NVIDIA RTX | NVIDIA DLSS and NGX | NVIDIA Reflex | NVIDIA Streamline
+Open Guide.html for a folder example and the download links.
 This software contains source code provided by NVIDIA Corporation.
 """.encode("utf-8")
+
+def guide_for(edition):
+    guide = (ROOT/"docs/Guide.html").read_text(encoding="utf-8")
+    guide = guide.replace("Display Edition", edition + " edition")
+    lines = []
+    for line in guide.splitlines():
+        if line.startswith('<p id="edition">'):
+            continue
+        if edition == "Standard" and line.startswith('<p id="reno">'):
+            continue
+        lines.append(line)
+    return ("\n".join(lines) + "\n").encode("utf-8")
 
 def make_release(stage, out, edition):
     reno = edition == "RenoDX"
@@ -104,14 +109,13 @@ def make_release(stage, out, edition):
             "Missing the original Days Gone DLSS copyright")
     files["START-HERE.txt"] = instructions(edition)
     files["Runtime-Terms.txt"] = (ROOT/"docs/Runtime-Terms.txt").read_bytes()
-    guide = (ROOT/"docs/Guide.html").read_text(encoding="utf-8")
-    guide = guide.replace("Display Edition", edition + " edition")
-    intro = ("This ZIP needs the Days Gone RenoDX add-on. Keep your existing matching installation."
-             if reno else "This ZIP uses the game’s color processing. It works without RenoDX.")
-    guide = guide.replace("<p><strong>Both editions", "<p><strong>" + intro + "</strong></p>\n<p><strong>Both editions")
-    files["Guide.html"] = guide.encode("utf-8")
-    for name in ("START-HERE.txt", "Guide.html", "Runtime-Terms.txt"):
-        require(b"Bustanity" in files[name], f"Missing original author credit in {name}")
+    files["Guide.html"] = guide_for(edition)
+    for name in ("START-HERE.txt", "Guide.html", "Runtime-Terms.txt", "Win64/" + ADDON):
+        for credit in (b"Bustanity", b"MangoHedi-cmyk", b"OpenAI Codex", b"unofficial fork"):
+            require(credit in files[name], f"Missing credit {credit!r} in {name}")
+    for name in ("START-HERE.txt", "Guide.html"):
+        require(b"ReShade 6.9.1 with full add-on support" in files[name], f"Check ReShade version in {name}")
+        require((b"renodx-daysgone.addon64" in files[name]) == reno, f"Check RenoDX step in {name}")
     files["SHA256SUMS.txt"] = "".join(
         f"{sha(data)}  {name}\n" for name, data in sorted(files.items())
     ).encode("ascii")

@@ -1,4 +1,18 @@
-# Verification notes
+# Versions and test results
+
+## What to install
+
+| Component | Version used for Display Edition |
+| --- | --- |
+| Days Gone for Windows x64 | Steam 1.13, build 19221447 |
+| ReShade | **6.9.1 with full add-on support**, file version 6.9.1.2251 |
+| Days Gone RenoDX, RenoDX edition only | 0.2026.1214.0920, also displayed as 0.2026.1214.920 |
+| DLSS Super Resolution and Frame Generation | 310.9.16.0, included in both ZIPs |
+| Streamline | 2.14.16.0, included in both ZIPs |
+
+The [Days Gone RenoDX download](https://github.com/OopyDoopy/renodx/releases/tag/snapshot) changes when the author updates the snapshot. The tested 64-bit file is `renodx-daysgone.addon64` with SHA-256 `4B2D59AE350779DBE8A2A059F19B16297926000787EC8EA51A33859DB6A7405F`.
+
+The reference PC used a GeForce RTX 5090, driver **621.47**, Windows build **10.0.26300** and a **3840 × 2160 HDR** display. Those describe the test machine. This fork targets the Steam 1.13 menu layout. Other game builds and ReShade versions have not been verified for this fork.
 
 ## Automated coverage
 
@@ -8,10 +22,6 @@ These checks do not establish which NVIDIA model ran. A successful driver overri
 
 ## Game checks
 
-The reference configuration is the Steam 1.13 build, RTX 5090, 3840×2160 HDR, ReShade 6.9.1 with full add-on support and Days Gone RenoDX 0.2026.1214.920.
-
-- Earlier Display builds measured DLAA at 2× and 3× and Performance at 6×. Display.2 with the newer runtimes measured 2× at Quality. These observations only apply to those sessions.
+- The RenoDX edition of Display.1 with DLSS 310.9.1 and Streamline 2.14.1 measured DLAA at 2× and 3× and Performance at 6×. Display.2 with DLSS 310.9.16 and Streamline 2.14.16 measured 2× at Quality. These observations only apply to those sessions.
+- Both Display.3 revision 2 builds passed all nine automated tests. In-game verification of this revision is pending. Preset B was selected in the test PC’s driver profile. The logs do not establish which Frame Generation model ran.
 - An exit crash was observed in nvngx_dlssg.dll, including on display.2. The cause and a fix are unconfirmed.
-- For display.3, test each edition separately. Start a new session and check the edition banner. Move the native slider by mouse and keyboard or controller. Leave Display, re-open it and restart to check persistence. Confirm that game TAA is available with DLSS disabled.
-- In gameplay, close overlays. Compare native DLAA with Quality at 1× and 2×, then try the higher supported ratios. Check text edges, transparent HUD, moving foliage, camera cuts and HDR brightness. Review the log for UI recomposition, resource availability and presentations. Check for an orderly exit and record any crash.
-- Keep logs local until personal paths and identifiers have been removed. Do not commit logs, dumps, compiled files or original third-party sources to this checkout.

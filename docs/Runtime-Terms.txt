@@ -1,6 +1,8 @@
 Days Gone DLSS | Runtime terms and notices | v1.7.2-display.3
 Original Days Gone DLSS by Bustanity. Copyright (c) 2026 Bustanity.
-This unofficial Display Edition is based on version 1.7.2.
+Display Edition is an unofficial fork of version 1.7.2, developed under
+the direction of MangoHedi-cmyk with implementation assistance from
+OpenAI Codex.
 The original MIT license is in Licenses/LICENSE in the ZIP.
 NVIDIA RTX | NVIDIA DLSS and NGX | NVIDIA Reflex | NVIDIA Streamline
 
@@ -49,10 +51,10 @@ Before distributing a build
   You are responsible for the original agreements, including distribution
   terms, notices, attribution and mark placement, user privacy and security,
   enforcement, reporting and prompt resolution of integration problems.
-  Review the NVIDIA RTX supplement sections 4 and 6 through 8. Prior
+  Review the NVIDIA RTX supplement sections 4, 6 and 7. Prior
   notification applies to commercial releases, including plug-ins to a
   commercial application. Confirm applicability to a free plug-in for a
-  commercial game with NVIDIA. For the uses covered by section 8(c),
+  commercial game with NVIDIA. For the uses covered by section 7.2(c),
   submit samples at least two weeks before the proposed use and obtain
   written approval. Check section 7 for placement and marketing rules.
   These documents do not constitute an NVIDIA approval or a notification.

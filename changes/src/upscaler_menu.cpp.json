@@ -1,6 +1,6 @@
 {
   "base_sha256": "f8dcf45de8c23d45c6a3cbeeae37f7d4ed2c2d5e6591ddbcd73235c8d9462e1d",
-  "result_sha256": "978621d9a9d74124fba6069890510c3d6fbd25d19e785b0afef287487134a885",
+  "result_sha256": "446f9a1efb8d2845175d09ab69a4574af3e412fe22277e398d73a85555a6fc34",
   "edits": [
     {
       "from": 11,
@@ -305,7 +305,8 @@
           "    ",
           "\n"
         ],
-        "        ImGui::TextWrapped(\"Days Gone Display Edition 3. Based on Days Gone DLSS by Bustanity.\");\n",
+        "        ImGui::TextWrapped(\"Display Edition is an unofficial fork of Days Gone DLSS 1.7.2 by Bustanity.\");\n",
+        "        ImGui::TextWrapped(\"Developed under the direction of MangoHedi-cmyk with implementation assistance from OpenAI Codex.\");\n",
         "        ImGui::TextWrapped(\"NVIDIA RTX - NVIDIA DLSS and NGX SDK 310.9.16, NVIDIA Streamline 2.14.16 and NVIDIA Reflex.\");\n",
         "        ImGui::TextWrapped(\"This software contains source code provided by NVIDIA Corporation.\");\n",
         "#if DG_WITH_RENODX\n",

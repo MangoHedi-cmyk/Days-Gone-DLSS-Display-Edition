@@ -2,7 +2,9 @@
 
 ## Days Gone DLSS by Bustanity
 
-Display Edition is an unofficial modification of **[Days Gone DLSS 1.7.2 by Bustanity](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477)**. The upstream commit is `827b966f6f6bb392010b997ed315f2e8be31e477`.
+Display Edition is an unofficial fork of **[Days Gone DLSS 1.7.2 by Bustanity](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477)**. The upstream commit is `827b966f6f6bb392010b997ed315f2e8be31e477`.
+
+This fork was developed under the direction of [**MangoHedi-cmyk**](https://github.com/MangoHedi-cmyk) with implementation assistance from **OpenAI Codex**. The project is maintained separately from Bustanity’s original release.
 
 Bustanity implemented the original integration with the game, including DLAA and Super Resolution, Frame Generation, Reflex, the motion and depth inputs, the HUD-free frame, the presentation bridge and ReShade controls. Display Edition extends that work. See the [change history](CHANGELOG.md) for what changed here.
 
