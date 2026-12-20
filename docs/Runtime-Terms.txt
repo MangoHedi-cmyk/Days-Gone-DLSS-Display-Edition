@@ -1,0 +1,60 @@
+Days Gone DLSS | Runtime terms and notices | v1.7.2-display.3
+NVIDIA RTX | NVIDIA DLSS and NGX | NVIDIA Reflex | NVIDIA Streamline
+
+This software contains source code provided by NVIDIA Corporation.
+NVIDIA retains the intellectual property rights to its components. NVIDIA
+and the NVIDIA product names are trademarks of NVIDIA Corporation. This
+project is independent. No endorsement or release approval is implied.
+
+Read the applicable original licenses in the Licenses directory of the
+release ZIP before installing. If you do not agree, do not install or use
+the NVIDIA components. Keep all notices with the application.
+
+The following terms apply to the NVIDIA runtime components only. They do
+not limit rights separately granted by the open-source licenses.
+
+* Your permission to use proprietary NVIDIA runtimes is limited to running
+  this integrated mod on compatible NVIDIA GPU systems, subject to all
+  applicable terms, restrictions and rights protections in the enclosed
+  NVIDIA agreements, incorporated here by reference. No ownership passes.
+* Do not distribute proprietary runtimes as a stand-alone download. Do not
+  copy, modify, reverse engineer, sublicense, transfer, remove notices or
+  circumvent protections except as expressly allowed by the applicable
+  license or mandatory law. No mod or open-source license relicenses the
+  proprietary NVIDIA binaries. Observe applicable export and use limits.
+* NVIDIA may update components over the air. The bundled DLL version does
+  not determine the model in use. The original license terms control
+  updates, warranty exclusions, liability, termination and other limits.
+* Streamline and separately licensed components retain the permissions and
+  notices set out in their individual licenses. If a separate third-party
+  license controls a component, follow it to the extent it applies.
+
+Files in the release ZIP
+  Licenses/NVIDIA-DLSS-LICENSE.txt        NVIDIA RTX SDK license and supplement
+  Licenses/nvngx_dlss.license.txt         NVIDIA terms supplied with Streamline
+  Licenses/NVIDIA-Streamline-LICENSE.txt  Streamline license
+  Licenses/reflex.license.txt             Included Reflex SDK terms
+  Licenses/3rd-party-licenses.md          Streamline third-party notices
+  Licenses/LICENSE                       Original Days Gone DLSS license
+
+The other files in Licenses cover the applicable libraries, headers and
+compiled shaders. ReShade and the separate RenoDX add-on are obtained
+from their authors. The RenoDX edition includes the license for its
+compiled shader integration.
+
+Before distributing a build
+  You are responsible for the original agreements, including distribution
+  terms, notices, attribution and mark placement, user privacy and security,
+  enforcement, reporting and prompt resolution of integration problems.
+  Review the NVIDIA RTX supplement sections 4 and 6 through 8. Prior
+  notification applies to commercial releases, including plug-ins to a
+  commercial application. Confirm applicability to a free plug-in for a
+  commercial game with NVIDIA. For the uses covered by section 8(c),
+  submit samples at least two weeks before the proposed use and obtain
+  written approval. Check section 7 for placement and marketing rules.
+  These documents do not constitute an NVIDIA approval or a notification.
+
+  https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt
+  https://github.com/NVIDIA-RTX/Streamline/blob/v2.14.16/license.txt
+  https://developer.nvidia.com/sw-notification
+  nvidia-rtx-license-questions@nvidia.com

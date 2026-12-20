@@ -1,0 +1,108 @@
+{
+  "base_sha256": "512382a6cd09608bbe16a1bc1baf875778facf299bf44c2df8b9dcc3780c5213",
+  "result_sha256": "6b00e2f79d79d6ada7354261f7ba329f4c0c9216a69590dad3fe61efbdc9701a",
+  "edits": [
+    {
+      "from": 59,
+      "to": 59,
+      "insert": [
+        "void nvidiaModes()\n",
+        [
+          133,
+          "",
+          "\n"
+        ],
+        "    using Fg = FrameGeneration;\n",
+        "    expect(!canGenerate(Fg::Off, 6, true) && !canGenerate(Fg::Fsr, 6, true) && !canGenerate(Fg::Count, 6, true),\n",
+        "        \"Only DLSS-G modes should enable Streamline interpolation.\");\n",
+        "    expect(!canGenerate(Fg::Dynamic, 6, false) && !canGenerate(Fg::Dynamic, 1, true) && canGenerate(Fg::Dynamic, 6, true),\n",
+        "        \"Dynamic MFG requires support reported by the driver.\");\n",
+        "    for (unsigned multiplier = 2; multiplier <= 6; ++multiplier)\n",
+        [
+          133,
+          "    ",
+          "\n"
+        ],
+        "        const auto mode = static_cast<Fg>(multiplier - 1);\n",
+        "        for (unsigned limit = 0; limit <= 6; ++limit)\n",
+        "            expect(canGenerate(mode, limit, false) == (limit >= multiplier), \"Never exceed the reported maximum multiplier.\");\n",
+        "        expect(effectiveReflex(Reflex::Off, mode) == Reflex::On && effectiveReflex(Reflex::On, mode) == Reflex::On\n",
+        "            && effectiveReflex(Reflex::Boost, mode) == Reflex::Boost, \"All fixed DLSS-G multipliers require at least Reflex On.\");\n",
+        [
+          138,
+          "    ",
+          "\n"
+        ],
+        "    expect(effectiveReflex(Reflex::Off, Fg::Dynamic) == Reflex::On, \"Dynamic MFG requires Reflex.\");\n",
+        "    expect(effectiveReflex(Reflex::Off, Fg::Off) == Reflex::Off && effectiveReflex(Reflex::Boost, Fg::Off) == Reflex::Boost,\n",
+        "        \"At 1x, use the saved Reflex preference.\");\n",
+        [
+          138,
+          "",
+          "\n"
+        ],
+        "\n"
+      ]
+    },
+    {
+      "from": 68,
+      "to": 68,
+      "insert": [
+        "    chosen.reflex = Reflex::Boost;\n"
+      ]
+    },
+    {
+      "from": 85,
+      "to": 85,
+      "insert": [
+        "    for (int i = 0; i < static_cast<int>(Reflex::Count); ++i)\n",
+        [
+          133,
+          "    ",
+          "\n"
+        ],
+        [
+          80,
+          "        ",
+          "\n"
+        ],
+        "        mode.reflex = static_cast<Reflex>(i);\n",
+        [
+          82,
+          "        ",
+          "\n"
+        ],
+        "        expect(loadSettings(path) == mode, \"FG must not overwrite the saved Reflex preference.\");\n",
+        [
+          138,
+          "    ",
+          "\n"
+        ],
+        "    write(path, \"frame_generation=1x\\nreflex=boost\\n\");\n",
+        "    const auto standalone = loadSettings(path);\n",
+        "    expect(standalone.quality == Quality::Off && standalone.frameGeneration == FrameGeneration::Off\n",
+        "        && standalone.reflex == Reflex::Boost, \"Standalone Reflex works with game TAA and 1x.\");\n",
+        "    write(path, \"frame_generation=6x\\r\\n reflex = on \\r\\n\");\n",
+        "    expect(loadSettings(path).frameGeneration == FrameGeneration::X6 && loadSettings(path).reflex == Reflex::On,\n",
+        "        \"Accept a 6x hand-edited INI.\");\n",
+        "    write(path, \"frame_generation=7x\\nreflex=bogus\\n\");\n",
+        "    expect(loadSettings(path) == Settings{}, \"Invalid NVIDIA options keep the defaults.\");\n"
+      ]
+    },
+    {
+      "from": 106,
+      "to": 106,
+      "insert": [
+        "        Settings{Upscaler::Dlss, Quality::Dlaa, 1, Preset::Default, 0, 0, true, FrameGeneration::Count},\n",
+        "        Settings{Upscaler::Dlss, Quality::Dlaa, 1, Preset::Default, 0, 0, true, FrameGeneration::X6, Reflex::Count},\n"
+      ]
+    },
+    {
+      "from": 127,
+      "to": 127,
+      "insert": [
+        "        nvidiaModes();\n"
+      ]
+    }
+  ]
+}

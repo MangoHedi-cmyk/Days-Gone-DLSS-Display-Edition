@@ -1,0 +1,322 @@
+{
+  "base_sha256": "f8dcf45de8c23d45c6a3cbeeae37f7d4ed2c2d5e6591ddbcd73235c8d9462e1d",
+  "result_sha256": "978621d9a9d74124fba6069890510c3d6fbd25d19e785b0afef287487134a885",
+  "edits": [
+    {
+      "from": 11,
+      "to": 11,
+      "insert": [
+        "#include <algorithm>\n"
+      ]
+    },
+    {
+      "from": 44,
+      "to": 62,
+      "insert": [
+        "    if (ImGui::BeginCombo(\"NVIDIA DLSS\", std::string(label(wanted.quality, wanted.upscaler)).c_str()))\n"
+      ]
+    },
+    {
+      "from": 69,
+      "to": 69,
+      "insert": [
+        "                if (quality == Quality::Off) wanted.frameGeneration = FrameGeneration::Off;\n"
+      ]
+    },
+    {
+      "from": 74,
+      "to": 75,
+      "insert": [
+        "    tooltip(\"DLAA renders at full resolution. Lower modes render fewer pixels and upscale them, for higher\\n\"\n"
+      ]
+    },
+    {
+      "from": 109,
+      "to": 110,
+      "insert": [
+        "    if (ImGui::SliderFloat(\"DLSS Sharpness\", &sharpening, 0, Settings::MaxSharpness * 100, \"%.0f%%\", ImGuiSliderFlags_AlwaysClamp))\n"
+      ]
+    },
+    {
+      "from": 114,
+      "to": 115,
+      "insert": [
+        "    tooltip(\"Applies RCAS sharpening after DLAA or DLSS reconstruction. Set to 0% to turn it off.\");\n"
+      ]
+    },
+    {
+      "from": 128,
+      "to": 128,
+      "insert": [
+        [
+          180,
+          "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 133,
+      "to": 134,
+      "insert": [
+        "        for (int i = 0; i < static_cast<int>(FrameGeneration::Fsr); ++i)\n"
+      ]
+    },
+    {
+      "from": 144,
+      "to": 144,
+      "insert": [
+        "                if (mode != FrameGeneration::Off && wanted.quality == Quality::Off) wanted.quality = Quality::Dlaa;\n"
+      ]
+    },
+    {
+      "from": 149,
+      "to": 155,
+      "insert": [
+        "    tooltip(\"1x turns generation off. Dynamic targets the display refresh rate. DLSS Frame Generation enables Reflex.\");\n",
+        [
+          191,
+          "    ",
+          "\n"
+        ],
+        "    const auto effective = effectiveReflex(wanted.reflex, wanted.frameGeneration);\n",
+        "    if (ImGui::BeginCombo(\"NVIDIA Reflex\", label(effective).data()))\n",
+        [
+          239,
+          "    ",
+          "\n"
+        ],
+        "        for (auto option : {Reflex::Off, Reflex::On, Reflex::Boost})\n",
+        [
+          239,
+          "        ",
+          "\n"
+        ],
+        "            const bool locked = option == Reflex::Off && usesDlssG(wanted.frameGeneration);\n",
+        "            if (ImGui::Selectable(label(option).data(), option == effective, locked ? ImGuiSelectableFlags_Disabled : 0))\n",
+        [
+          239,
+          "            ",
+          "\n"
+        ],
+        "                wanted.reflex = option;\n",
+        [
+          176,
+          "                ",
+          "\n"
+        ],
+        [
+          245,
+          "            ",
+          "\n"
+        ],
+        [
+          245,
+          "        ",
+          "\n"
+        ],
+        [
+          147,
+          "        ",
+          "\n"
+        ],
+        [
+          245,
+          "    ",
+          "\n"
+        ],
+        "    tooltip(\"Use Reflex with the game's TAA, DLAA or DLSS. Frame generation requires at least On.\\n\"\n",
+        "            \"On + Boost keeps GPU clocks high and may increase power use.\");\n"
+      ]
+    },
+    {
+      "from": 157,
+      "to": 158,
+      "insert": [
+        "    if (presenter::active() && (wanted.frameGeneration != FrameGeneration::Off || wanted.reflex != Reflex::Off) && fsrWanted != fsrRoute)\n"
+      ]
+    },
+    {
+      "from": 160,
+      "to": 161,
+      "insert": [
+        "    else if (wanted.frameGeneration != FrameGeneration::Off || wanted.reflex != Reflex::Off)\n"
+      ]
+    },
+    {
+      "from": 163,
+      "to": 164,
+      "insert": [
+        "        statusLine(Yellow, reason.empty() ? \"Restart the game to start the selected presentation mode.\" : reason);\n"
+      ]
+    },
+    {
+      "from": 172,
+      "to": 172,
+      "insert": [
+        "    defaults.reflex = wanted.reflex;\n"
+      ]
+    },
+    {
+      "from": 179,
+      "to": 181,
+      "insert": [
+        "    tooltip(\"Resets everything except the upscaler, its mode, Reflex and frame generation.\");\n"
+      ]
+    },
+    {
+      "from": 219,
+      "to": 219,
+      "insert": [
+        "// Accessible even when ReShade's full overlay is closed. Used as a fallback if a\n",
+        "// different layout is detected, and for checking the last measured in-game ratio.\n",
+        "void displayPanel(reshade::api::effect_runtime* runtime, bool& open, bool hostOpen, bool showShortcut)\n",
+        [
+          239,
+          "",
+          "\n"
+        ],
+        "    if (hostOpen) { open = false; return; }\n",
+        "    if (runtime->is_key_pressed(VK_F7)) open = !open;\n",
+        "    if (open && runtime->is_key_pressed(VK_ESCAPE)) open = false;\n",
+        "    if (!showShortcut && !open) return;\n",
+        "    const auto size = ImGui::GetIO().DisplaySize;\n",
+        "    const float unit = std::clamp(std::min(size.x / 1920.f, size.y / 1080.f), 0.65f, 3.0f);\n",
+        "    constexpr auto flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings |\n",
+        "        ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoDocking;\n",
+        "    ImGui::PushStyleColor(ImGuiCol_WindowBg, IM_COL32(19, 23, 24, 249));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(241, 238, 226, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_FrameBg, IM_COL32(50, 57, 57, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(67, 76, 76, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_Header, IM_COL32(89, 83, 62, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, IM_COL32(118, 100, 64, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, IM_COL32(88, 85, 68, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, IM_COL32(118, 100, 64, 255));\n",
+        "    ImGui::PushStyleColor(ImGuiCol_SliderGrab, IM_COL32(224, 193, 122, 255));\n",
+        "    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(22*unit,16*unit));\n",
+        "    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(10*unit,7*unit));\n",
+        "    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(14*unit,10*unit));\n",
+        "    ImGui::PushFont(nullptr, 18*unit);\n",
+        "    if (open)\n",
+        [
+          239,
+          "    ",
+          "\n"
+        ],
+        "        runtime->block_input_next_frame();\n",
+        "        ImGui::SetNextWindowPos({size.x * .5f, size.y * .5f}, ImGuiCond_Always, {.5f, .5f});\n",
+        "        ImGui::SetNextWindowSize({688*unit,0});\n",
+        "        if (ImGui::Begin(\"##DGStreamline\", nullptr, flags))\n",
+        [
+          239,
+          "        ",
+          "\n"
+        ],
+        "            ImGui::TextColored({.90f,.78f,.51f,1}, \"DISPLAY    /    NVIDIA\");\n",
+        [
+          225,
+          "            ",
+          "\n"
+        ],
+        [
+          222,
+          "            ",
+          "\n"
+        ],
+        "            auto state = status();\n",
+        [
+          224,
+          "            ",
+          "\n"
+        ],
+        [
+          240,
+          "            ",
+          "\n"
+        ],
+        "            if (drawSettings(wanted,state,360*unit)) applySettings(wanted);\n",
+        [
+          194,
+          "            ",
+          "\n"
+        ],
+        "            if (ImGui::Button(\"Close  [F7]\")) open = false;\n",
+        "            ImGui::TextDisabled(\"Changes save automatically. Generation pauses in menus.\");\n",
+        "            ImGui::TextDisabled(\"NVIDIA DLSS / NVIDIA Reflex / NVIDIA Streamline\");\n",
+        [
+          245,
+          "        ",
+          "\n"
+        ],
+        "        ImGui::End();\n",
+        [
+          245,
+          "    ",
+          "\n"
+        ],
+        [
+          34,
+          "    ",
+          "\n"
+        ],
+        [
+          239,
+          "    ",
+          "\n"
+        ],
+        "        ImGui::SetNextWindowPos({size.x * .96f, size.y * .09f}, ImGuiCond_Always, {1,0});\n",
+        "        if (ImGui::Begin(\"##DGNvidiaShortcut\", nullptr, flags | ImGuiWindowFlags_NoFocusOnAppearing))\n",
+        [
+          239,
+          "        ",
+          "\n"
+        ],
+        "            if (ImGui::Button(\"NVIDIA DLSS  /  REFLEX     [F7]\")) open = true;\n",
+        "            if (ImGui::IsItemHovered()) runtime->block_input_next_frame();\n",
+        [
+          245,
+          "        ",
+          "\n"
+        ],
+        "        ImGui::End();\n",
+        [
+          245,
+          "    ",
+          "\n"
+        ],
+        "    ImGui::PopFont();\n",
+        "    ImGui::PopStyleVar(3);\n",
+        "    ImGui::PopStyleColor(9);\n",
+        [
+          245,
+          "",
+          "\n"
+        ],
+        "\n"
+      ]
+    },
+    {
+      "from": 235,
+      "to": 235,
+      "insert": [
+        "    if (ImGui::CollapsingHeader(\"Credits\"))\n",
+        [
+          239,
+          "    ",
+          "\n"
+        ],
+        "        ImGui::TextWrapped(\"Days Gone Display Edition 3. Based on Days Gone DLSS by Bustanity.\");\n",
+        "        ImGui::TextWrapped(\"NVIDIA RTX - NVIDIA DLSS and NGX SDK 310.9.16, NVIDIA Streamline 2.14.16 and NVIDIA Reflex.\");\n",
+        "        ImGui::TextWrapped(\"This software contains source code provided by NVIDIA Corporation.\");\n",
+        "#if DG_WITH_RENODX\n",
+        "        ImGui::TextWrapped(\"RenoDX integration based on the Days Gone shaders by OopyDoopy and the RenoDX project.\");\n",
+        "#endif\n",
+        [
+          245,
+          "    ",
+          "\n"
+        ]
+      ]
+    }
+  ]
+}

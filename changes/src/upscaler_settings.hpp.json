@@ -1,0 +1,78 @@
+{
+  "base_sha256": "7277d8908751894330b0a033bf127d469ad6506b2a968b8df7c6c36f1a80e5c9",
+  "result_sha256": "240925d2bad5d70f6bef6804e325e489279868fc971862aa7dabc32cda1d6f54",
+  "edits": [
+    {
+      "from": 19,
+      "to": 19,
+      "insert": [
+        "enum class Reflex : std::uint8_t { Off, On, Boost, Count };\n"
+      ]
+    },
+    {
+      "from": 38,
+      "to": 38,
+      "insert": [
+        "    // User preference for 1x. NVIDIA frame generation requires at least On, but switching\n",
+        "    // back to 1x restores this preference even when it was Off.\n",
+        "    Reflex reflex{Reflex::Off};\n"
+      ]
+    },
+    {
+      "from": 49,
+      "to": 49,
+      "insert": [
+        "std::string_view label(Reflex mode);\n"
+      ]
+    },
+    {
+      "from": 50,
+      "to": 50,
+      "insert": [
+        "\n",
+        "constexpr bool usesDlssG(FrameGeneration mode) noexcept\n",
+        [
+          21,
+          "",
+          "\n"
+        ],
+        "    return mode >= FrameGeneration::X2 && mode <= FrameGeneration::Dynamic;\n",
+        [
+          61,
+          "",
+          "\n"
+        ],
+        "\n",
+        "constexpr Reflex effectiveReflex(Reflex preference, FrameGeneration mode) noexcept\n",
+        [
+          21,
+          "",
+          "\n"
+        ],
+        "    return preference == Reflex::Off && usesDlssG(mode) ? Reflex::On : preference;\n",
+        [
+          61,
+          "",
+          "\n"
+        ],
+        "\n",
+        "// 0 means no report from the driver, 1 means no DLSS-G support. Reject unsupported\n",
+        "// modes instead of silently running a different multiplier from the one selected.\n",
+        "constexpr bool canGenerate(FrameGeneration mode, unsigned maxMultiplier, bool dynamic) noexcept\n",
+        [
+          21,
+          "",
+          "\n"
+        ],
+        "    if (!usesDlssG(mode) || maxMultiplier < 2) return false;\n",
+        "    if (mode == FrameGeneration::Dynamic) return dynamic;\n",
+        "    return static_cast<unsigned>(mode) + 1 <= maxMultiplier;\n",
+        [
+          61,
+          "",
+          "\n"
+        ]
+      ]
+    }
+  ]
+}

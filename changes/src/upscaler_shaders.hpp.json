@@ -1,0 +1,119 @@
+{
+  "base_sha256": "e803f7adf836fd91999c42fa92a3f94c99974458b2538fac7443ded62c7eaa09",
+  "result_sha256": "dd560fb7ad73963fe4c4873575124b7e57356c8c1dd40d14b519ce6793013a06",
+  "edits": [
+    {
+      "from": 188,
+      "to": 188,
+      "insert": [
+        "    float opacity : SV_Target2;\n"
+      ]
+    },
+    {
+      "from": 226,
+      "to": 227,
+      "insert": [
+        "    float brightness = Hdr ? Composite[5].x : 1;\n",
+        "#if DG_RENO\n",
+        "    if (Hdr && ToneMapper > 0) brightness = 1;\n",
+        [
+          294,
+          "",
+          "\n"
+        ],
+        "    color = Vignette(color, uv, Composite[2], Composite[3], Composite[4], brightness)\n"
+      ]
+    },
+    {
+      "from": 231,
+      "to": 231,
+      "insert": [
+        [
+          232,
+          "    ",
+          "\n"
+        ],
+        "    result.opacity = saturate(ui.a);\n",
+        "#if DG_RENO\n",
+        "    if (Hdr && ToneMapper > 0 && !DebugView) {\n",
+        "        RenoComposite(color, ui, result.color, result.hudless);\n",
+        [
+          235,
+          "        ",
+          "\n"
+        ],
+        [
+          302,
+          "    ",
+          "\n"
+        ],
+        [
+          294,
+          "",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 232,
+      "to": 233,
+      "insert": []
+    },
+    {
+      "from": 261,
+      "to": 261,
+      "insert": [
+        "RWTexture2D<float> UiOpacity : register(u2);\n"
+      ]
+    },
+    {
+      "from": 291,
+      "to": 292,
+      "insert": [
+        "    float brightness = Hdr ? Temporal[5].x : 1;\n",
+        "#if DG_RENO\n",
+        "    if (Hdr && ToneMapper > 0) brightness = 1;\n",
+        [
+          294,
+          "",
+          "\n"
+        ],
+        "    color = Vignette(color, uv, Temporal[2], Temporal[3], Temporal[4], brightness);\n"
+      ]
+    },
+    {
+      "from": 295,
+      "to": 295,
+      "insert": [
+        [
+          296,
+          "    ",
+          "\n"
+        ],
+        "    UiOpacity[pixel] = saturate(ui.a);\n",
+        "#if DG_RENO\n",
+        "    if (Hdr && ToneMapper > 0 && !DebugView) {\n",
+        "        float4 result, withoutUI;\n",
+        "        RenoComposite(color, ui, result, withoutUI);\n",
+        "        Hudless[pixel] = withoutUI;\n",
+        "        Output[pixel] = result;\n",
+        "        return;\n",
+        [
+          302,
+          "    ",
+          "\n"
+        ],
+        [
+          294,
+          "",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 296,
+      "to": 297,
+      "insert": []
+    }
+  ]
+}

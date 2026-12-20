@@ -1,0 +1,196 @@
+{
+  "base_sha256": "6eb1296af1a3cc8916128baa0ea1de7c23d1df96f71ccfa8a02c53fc4b224766",
+  "result_sha256": "83324bf031802b6428ea4aee94d86c3127dbbda2f4e49ee8cbcc5262a2746fa2",
+  "edits": [
+    {
+      "from": 237,
+      "to": 238,
+      "insert": [
+        "    void copyFrame(frame_generation::Inputs& inputs);\n"
+      ]
+    },
+    {
+      "from": 275,
+      "to": 276,
+      "insert": [
+        "    SharedInput depth, motion, hudless, uiAlpha;\n"
+      ]
+    },
+    {
+      "from": 299,
+      "to": 304,
+      "insert": [
+        "        if (frame_generation::supportsFrameGeneration())\n",
+        [
+          738,
+          "        ",
+          "\n"
+        ],
+        [
+          299,
+          "            ",
+          "\n"
+        ],
+        [
+          300,
+          "            ",
+          "\n"
+        ],
+        [
+          301,
+          "            ",
+          "\n"
+        ],
+        [
+          302,
+          "            ",
+          "\n"
+        ],
+        [
+          303,
+          "            ",
+          "\n"
+        ],
+        [
+          742,
+          "        ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 306,
+      "to": 307,
+      "insert": [
+        "    if (!presentQueue) presentQueue = copyQueue;\n"
+      ]
+    },
+    {
+      "from": 326,
+      "to": 327,
+      "insert": []
+    },
+    {
+      "from": 328,
+      "to": 330,
+      "insert": [
+        "        if (streamlineQueue)\n",
+        [
+          738,
+          "        ",
+          "\n"
+        ],
+        [
+          326,
+          "            ",
+          "\n"
+        ],
+        [
+          328,
+          "            ",
+          "\n"
+        ],
+        [
+          329,
+          "                ",
+          "\n"
+        ],
+        [
+          742,
+          "        ",
+          "\n"
+        ],
+        "        else\n",
+        [
+          738,
+          "        ",
+          "\n"
+        ],
+        "            // Reflex can run without the DLSS-G proxy on hardware that lacks frame generation.\n",
+        "            check(originalCreate(factory, presentQueue.Get(), window, &real, fullscreen, output, created.GetAddressOf()),\n",
+        "                \"Creating the Reflex swap chain\");\n",
+        [
+          742,
+          "        ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 463,
+      "to": 463,
+      "insert": [
+        "        else frame_generation::beforeResize();\n"
+      ]
+    },
+    {
+      "from": 493,
+      "to": 494,
+      "insert": [
+        "    auto inputs = std::exchange(submittedFrame, std::nullopt).value_or(frame_generation::Inputs{});\n",
+        "    if (presentRoute == Route::Streamline && !frame_generation::needsTags()) inputs.valid = false;\n"
+      ]
+    },
+    {
+      "from": 510,
+      "to": 511,
+      "insert": [
+        "void SwapChain::copyFrame(frame_generation::Inputs& inputs)\n"
+      ]
+    },
+    {
+      "from": 546,
+      "to": 547,
+      "insert": [
+        "        else if (inputs.valid)\n",
+        [
+          738,
+          "        ",
+          "\n"
+        ],
+        "            auto* opacity = inputs.uiAlpha ? uiAlpha.open(device12.Get(), inputs.uiAlpha) : nullptr;\n",
+        "            inputs.valid = frame_generation::tag(list.Get(), inputs, depthResource, motionResource, hudlessResource, opacity);\n",
+        [
+          742,
+          "        ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 548,
+      "to": 549,
+      "insert": [
+        [
+          495,
+          "    ",
+          "\n"
+        ],
+        [
+          738,
+          "    ",
+          "\n"
+        ],
+        "        // Never reuse stale DLSS-G tags when a texture could not be shared this frame.\n",
+        "        inputs.valid = false;\n",
+        [
+          497,
+          "        ",
+          "\n"
+        ],
+        [
+          742,
+          "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 686,
+      "to": 687,
+      "insert": [
+        "    setStatus(level::info, fsr ? \"Presenting through Direct3D 12 for FSR.\" : \"Presenting through Direct3D 12 for NVIDIA Streamline.\");\n"
+      ]
+    }
+  ]
+}

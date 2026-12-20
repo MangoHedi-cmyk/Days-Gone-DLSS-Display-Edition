@@ -1,0 +1,206 @@
+{
+  "base_sha256": "9eaad151fe47b03788a3aa3d113769d36d50d7031c230e5a3cc1427cad2855d4",
+  "result_sha256": "0c04e654fec1b8cafceb91239fa9d28be5e3a80fa7950c6f14dfcbfdc7960739",
+  "edits": [
+    {
+      "from": 2,
+      "to": 2,
+      "insert": [
+        "option(DG_WITH_RENODX \"Build with RenoDX shader recognition and HDR compositing\" ON)\n"
+      ]
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "insert": [
+        "# NVIDIA DLSS SDK v310.9.16. The repository carries every platform's binaries (over 1 GB),\n"
+      ]
+    },
+    {
+      "from": 44,
+      "to": 45,
+      "insert": [
+        "set(DLSS_SDK_COMMIT 9981c6350dc58c0ce21f024fd65e31e851c31689)\n"
+      ]
+    },
+    {
+      "from": 55,
+      "to": 58,
+      "insert": [
+        "    \"${sdk}/lib/Windows_x86_64/x64/nvsdk_ngx_s.lib|lib/Windows_x86_64/x64/nvsdk_ngx_s.lib|7b9a5239c1145af5f645ab472aa066f9ea79db36ac819562312aae69d65f3765\"\n",
+        "    \"${sdk}/lib/Windows_x86_64/x64/nvsdk_ngx_s_dbg.lib|lib/Windows_x86_64/x64/nvsdk_ngx_s_dbg.lib|d4beb60cfd83468ea1f58ac885c3e826011a1199e358ba159e7fa0604ace290e\"\n",
+        "    \"${sdk}/lib/Windows_x86_64/rel/nvngx_dlss.dll|lib/Windows_x86_64/rel/nvngx_dlss.dll|d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e\"\n"
+      ]
+    },
+    {
+      "from": 81,
+      "to": 82,
+      "insert": [
+        "# NVIDIA Streamline SDK 2.14.16 for DLSS Frame Generation. Only its release archive carries the\n"
+      ]
+    },
+    {
+      "from": 84,
+      "to": 85,
+      "insert": [
+        "set(STREAMLINE_VERSION 2.14.16)\n"
+      ]
+    },
+    {
+      "from": 87,
+      "to": 88,
+      "insert": [
+        "if(NOT EXISTS \"${STREAMLINE_DIR}/bin/x64/nvngx_dlss.license.txt\" OR NOT EXISTS \"${STREAMLINE_DIR}/3rd-party-licenses.md\")\n"
+      ]
+    },
+    {
+      "from": 91,
+      "to": 92,
+      "insert": [
+        "        \"${archive}\" EXPECTED_HASH SHA256=32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b TLS_VERIFY ON STATUS status)\n"
+      ]
+    },
+    {
+      "from": 97,
+      "to": 98,
+      "insert": [
+        "    file(ARCHIVE_EXTRACT INPUT \"${archive}\" DESTINATION \"${STREAMLINE_DIR}\" PATTERNS \"include/*\" license.txt\n",
+        "        \"bin/x64/nvngx_dlss.license.txt\" \"bin/x64/reflex.license.txt\" \"3rd-party-licenses.md\" ${runtime})\n"
+      ]
+    },
+    {
+      "from": 102,
+      "to": 105,
+      "insert": [
+        "# Only the upstream FidelityFX headers are required for these two NVIDIA editions.\n"
+      ]
+    },
+    {
+      "from": 117,
+      "to": 120,
+      "insert": []
+    },
+    {
+      "from": 121,
+      "to": 123,
+      "insert": []
+    },
+    {
+      "from": 146,
+      "to": 146,
+      "insert": [
+        "set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/psycho_test11.hlsl src/renodx_display.hlsli)\n",
+        "file(READ src/psycho_test11.hlsl PSYCHO11)\n",
+        "file(READ src/renodx_display.hlsli RENO_DISPLAY)\n",
+        "configure_file(src/renodx_shader.hpp.in \"${GENERATED_DIR}/renodx_shader.hpp\" @ONLY)\n"
+      ]
+    },
+    {
+      "from": 193,
+      "to": 194,
+      "insert": [
+        "target_compile_definitions(days_gone_dlss PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX ImTextureID=ImU64 DG_WITH_RENODX=$<BOOL:${DG_WITH_RENODX}>)\n"
+      ]
+    },
+    {
+      "from": 202,
+      "to": 203,
+      "insert": [
+        "# NGX loads the model DLL, and the add-on loads Streamline, from the add-on's directory.\n"
+      ]
+    },
+    {
+      "from": 205,
+      "to": 206,
+      "insert": [
+        "        \"${DLSS_SDK_DIR}/lib/Windows_x86_64/rel/nvngx_dlss.dll\" ${STREAMLINE_FILES} \"$<TARGET_FILE_DIR:days_gone_dlss>\"\n"
+      ]
+    },
+    {
+      "from": 209,
+      "to": 209,
+      "insert": [
+        "install(FILES DaysGoneDLSS.ini DESTINATION . COMPONENT addon)\n"
+      ]
+    },
+    {
+      "from": 210,
+      "to": 211,
+      "insert": [
+        "install(FILES \"${DLSS_SDK_DIR}/lib/Windows_x86_64/rel/nvngx_dlss.dll\" ${STREAMLINE_FILES} DESTINATION . COMPONENT addon)\n"
+      ]
+    },
+    {
+      "from": 213,
+      "to": 213,
+      "insert": [
+        "install(FILES \"${STREAMLINE_DIR}/bin/x64/nvngx_dlss.license.txt\" \"${STREAMLINE_DIR}/bin/x64/reflex.license.txt\"\n",
+        "    \"${STREAMLINE_DIR}/3rd-party-licenses.md\" DESTINATION DaysGoneDLSS COMPONENT addon)\n"
+      ]
+    },
+    {
+      "from": 219,
+      "to": 219,
+      "insert": [
+        "if(DG_WITH_RENODX)\n",
+        "    install(FILES licenses/RenoDX-LICENSE.txt DESTINATION DaysGoneDLSS COMPONENT addon)\n",
+        [
+          252,
+          "",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 223,
+      "to": 223,
+      "insert": [
+        "    add_executable(menu_tests tests/menu_tests.cpp src/upscaler_settings.cpp)\n",
+        "    target_include_directories(menu_tests PRIVATE src)\n",
+        "    target_compile_features(menu_tests PRIVATE cxx_std_20)\n",
+        "    target_compile_definitions(menu_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX DG_DISPLAY_FIXTURE)\n",
+        "    target_compile_options(menu_tests PRIVATE /W4 /WX /permissive- /utf-8)\n",
+        "    add_test(NAME native_slider COMMAND menu_tests)\n",
+        "    add_test(NAME native_no_slider COMMAND menu_tests missing)\n",
+        "    add_test(NAME native_append_rollback COMMAND menu_tests 14)\n",
+        "    add_executable(display_tests tests/display_tests.cpp src/upscaler_settings.cpp)\n",
+        "    target_include_directories(display_tests PRIVATE src)\n",
+        "    target_compile_features(display_tests PRIVATE cxx_std_20)\n",
+        "    target_compile_definitions(display_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)\n",
+        "    target_compile_options(display_tests PRIVATE /W4 /WX /permissive- /utf-8)\n",
+        "    add_test(NAME display_settings COMMAND display_tests)\n",
+        "    add_executable(reno_tests tests/reno_tests.cpp)\n",
+        "    target_include_directories(reno_tests PRIVATE src \"${GENERATED_DIR}\")\n",
+        "    target_compile_features(reno_tests PRIVATE cxx_std_20)\n",
+        "    target_compile_definitions(reno_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)\n",
+        "    target_compile_options(reno_tests PRIVATE /W4 /WX /permissive- /utf-8)\n",
+        "    target_link_libraries(reno_tests PRIVATE d3d11 d3dcompiler)\n",
+        "    add_test(NAME renodx_composites COMMAND reno_tests)\n",
+        "    # Optional GPU test. Requires a real desktop, hence deliberately outside CTest.\n",
+        "    add_executable(bridge_probe EXCLUDE_FROM_ALL tests/bridge_probe.cpp src/presenter.cpp src/frame_generation.cpp\n",
+        "        src/fidelityfx.cpp src/fsr_frame_generation.cpp src/upscaler_settings.cpp)\n",
+        "    target_include_directories(bridge_probe PRIVATE tests/standalone src \"${STREAMLINE_DIR}/include\" \"${FIDELITYFX_DIR}\")\n",
+        "    target_compile_features(bridge_probe PRIVATE cxx_std_20)\n",
+        "    target_compile_definitions(bridge_probe PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)\n",
+        "    target_compile_options(bridge_probe PRIVATE /permissive- /utf-8)\n",
+        "    target_link_libraries(bridge_probe PRIVATE minhook d3d11 d3d12 dxgi)\n"
+      ]
+    },
+    {
+      "from": 258,
+      "to": 259,
+      "insert": [
+        "if(DG_WITH_RENODX)\n",
+        "    set(DG_EDITION RenoDX)\n",
+        "else()\n",
+        "    set(DG_EDITION Standard)\n",
+        [
+          252,
+          "",
+          "\n"
+        ],
+        "set(CPACK_ARCHIVE_ADDON_FILE_NAME \"DaysGoneDLSS-${PROJECT_VERSION}-display.3-${DG_EDITION}\")\n"
+      ]
+    }
+  ]
+}

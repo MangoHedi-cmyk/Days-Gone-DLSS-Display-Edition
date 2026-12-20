@@ -1,0 +1,642 @@
+{
+  "base_sha256": "3d4290f5c86a197e7d67a403e2c2d0c02f41b1dd00d5ee464c4b0f6373a010f6",
+  "result_sha256": "b29a51ae94c8398c05a704558febde68b5b2856e2587d258554bdbd2f483719a",
+  "edits": [
+    {
+      "from": 2,
+      "to": 2,
+      "insert": [
+        "#include \"upscaler_settings.hpp\"\n"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 17,
+      "insert": [
+        "#include <cstdio>\n"
+      ]
+    },
+    {
+      "from": 60,
+      "to": 62,
+      "insert": [
+        "using upscaler::FrameGeneration;\n",
+        "using upscaler::Reflex;\n",
+        "std::atomic<FrameGeneration> requested{};\n",
+        "std::atomic<Reflex> preference{};\n",
+        "std::atomic<bool> menuOpen{};\n"
+      ]
+    },
+    {
+      "from": 64,
+      "to": 71,
+      "insert": [
+        "// Changed only on the presenter's thread, after a successful Streamline call.\n",
+        "bool hasDlssG{}, suspended{}, settingFailed{};\n",
+        "std::string generationError;\n",
+        "FrameGeneration applied{};\n",
+        "Reflex appliedReflex{Reflex::Count};\n",
+        "unsigned sampleCount{};\n",
+        "std::uint64_t sampleFrames{};\n",
+        "std::string lastSample;\n",
+        "bool sampleLogged{};\n"
+      ]
+    },
+    {
+      "from": 202,
+      "to": 203,
+      "insert": [
+        "void log(std::string text)\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    reshade::log::message(reshade::log::level::info, (\"Days Gone DLSS: \" + text).c_str());\n",
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "bool applyReflex(Reflex wanted)\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    if (wanted == appliedReflex) return true;\n",
+        "    sl::ReflexOptions options{};\n",
+        "    options.mode = wanted == Reflex::Boost ? sl::ReflexMode::eLowLatencyWithBoost\n",
+        "        : wanted == Reflex::On ? sl::ReflexMode::eLowLatency : sl::ReflexMode::eOff;\n",
+        "    const auto result = api.setReflexOptions(options);\n",
+        "    if (result != sl::Result::eOk)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        report(result, \"Setting NVIDIA Reflex\");\n",
+        [
+          363,
+          "        ",
+          "\n"
+        ],
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        "    appliedReflex = wanted;\n",
+        "    log(\"Reflex \" + std::string(upscaler::label(wanted)) + \".\");\n",
+        [
+          357,
+          "    ",
+          "\n"
+        ],
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "// Keep allocations while a menu, loading screen or missing input pauses interpolation. When\n",
+        "// switching to 1x, revoke retention even if the user was already in a paused menu.\n",
+        "bool applyGeneration(FrameGeneration wanted, bool pause)\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    if (!hasDlssG || (wanted == applied && suspended == pause)) return true;\n",
+        "\n",
+        [
+          214,
+          "    ",
+          "\n"
+        ],
+        "    const bool dynamic = wanted == FrameGeneration::Dynamic;\n",
+        "    const bool on = usesDlssG(wanted);\n",
+        "    options.mode = !on ? sl::DLSSGMode::eOff : dynamic ? sl::DLSSGMode::eDynamic : sl::DLSSGMode::eOn;\n",
+        "    // Enum values X2..X6 are the number of intermediate frames (1..5).\n",
+        "    if (on && !dynamic) options.numFramesToGenerate = static_cast<unsigned>(wanted);\n",
+        "    if (on || pause) options.flags = sl::DLSSGFlags::eRetainResourcesWhenOff;\n",
+        [
+          220,
+          "    ",
+          "\n"
+        ],
+        "    options.enableUserInterfaceRecomposition = (on || pause) ? sl::Boolean::eTrue : sl::Boolean::eFalse;\n",
+        "    if (on || pause) options.uiBufferFormat = DXGI_FORMAT_R8_UNORM;\n",
+        "    const auto result = api.setOptions(Viewport, options);\n",
+        "    if (result != sl::Result::eOk)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        report(result, \"Setting the frame generation mode\");\n",
+        [
+          363,
+          "        ",
+          "\n"
+        ],
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        [
+          222,
+          "    ",
+          "\n"
+        ],
+        "    suspended = pause;\n",
+        "    sampleCount = 0;\n",
+        "    sampleFrames = 0;\n",
+        "    if (!on) previous.known = false;\n",
+        "    if (!pause && (on || !lastSample.empty())) log(\"Frame generation \" + std::string(upscaler::label(wanted)) + \".\");\n",
+        "    if (on) log(\"Streamline accepted UI recomposition with HUD-free color and full-resolution UI alpha. The driver selects the FG preset.\");\n",
+        [
+          357,
+          "    ",
+          "\n"
+        ],
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n"
+      ]
+    },
+    {
+      "from": 205,
+      "to": 223,
+      "insert": [
+        "    const auto chosen = requested.load();\n",
+        "    const bool supported = canGenerate(chosen, maxMultiplier, dynamicSupported);\n",
+        "    const auto available = supported || !maxMultiplier ? chosen : FrameGeneration::Off;\n",
+        "    const auto reflex = effectiveReflex(preference, available);\n",
+        "    const bool on = supported && valid && !menuOpen && generationError.empty();\n",
+        "    // Never disable Reflex while interpolation is still active, and never enable interpolation\n",
+        "    // until the driver accepts the required low-latency mode.\n",
+        "    if (!on && !applyGeneration(FrameGeneration::Off, supported && (suspended || usesDlssG(applied))))\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        settingFailed = true;\n",
+        "        return;\n",
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        "    settingFailed = !applyReflex(reflex) || (on && !applyGeneration(chosen, false));\n",
+        "    if (settingFailed && on) applyGeneration(FrameGeneration::Off, false);\n"
+      ]
+    },
+    {
+      "from": 244,
+      "to": 245,
+      "insert": [
+        "    char text[64]{};\n",
+        "    std::snprintf(text, sizeof(text), \" Latency %.2f ms.\", static_cast<double>(total) / static_cast<double>(frames) / 1000.0);\n",
+        "    return text;\n"
+      ]
+    },
+    {
+      "from": 249,
+      "to": 250,
+      "insert": [
+        "    const bool refresh = ++presented % 30 == 1;\n",
+        "    const auto chosen = requested.load();\n",
+        "    const auto summary = [](std::string info)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        setStatus(std::move(info) + \" Reflex \" + std::string(upscaler::label(appliedReflex)) + \".\" + latency());\n",
+        [
+          427,
+          "    ",
+          "\n"
+        ],
+        "    if (!hasDlssG)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        if (refresh) summary(\"DLSS-G unavailable. Check GPU, driver and hardware-accelerated GPU scheduling.\");\n",
+        "        return;\n",
+        [
+          481,
+          "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 251,
+      "to": 251,
+      "insert": [
+        "    // Sample after every Present. Streamline's count is the total since the last state request,\n",
+        "    // which otherwise misreports a 6x run as 180x when the overlay only updates every 30 frames.\n"
+      ]
+    },
+    {
+      "from": 252,
+      "to": 254,
+      "insert": [
+        "    if (const auto result = api.getState(Viewport, state, nullptr); result != sl::Result::eOk)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        report(result, \"Querying frame generation state\");\n",
+        "        sampleCount = 0;\n",
+        "        sampleFrames = 0;\n",
+        "        if (refresh) summary(\"No DLSS-G state available.\");\n",
+        "        return;\n",
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        "    if (!maxMultiplier)\n",
+        "        log(\"Streamline reports up to \" + std::to_string(state.numFramesToGenerateMax + 1)\n",
+        "            + \"x, Dynamic MFG \" + (state.bIsDynamicMFGSupported == sl::Boolean::eTrue ? \"supported.\" : \"unavailable.\"));\n",
+        "    maxMultiplier = std::min(state.numFramesToGenerateMax, 5u) + 1;\n"
+      ]
+    },
+    {
+      "from": 255,
+      "to": 256,
+      "insert": [
+        "    if (state.status != sl::DLSSGStatus::eOk && usesDlssG(applied))\n"
+      ]
+    },
+    {
+      "from": 269,
+      "to": 270,
+      "insert": [
+        "        applyGeneration(FrameGeneration::Off, true);\n",
+        "        generationError = \"DLSS-G stopped. \" + (reasons.empty() ? std::string(\"Unknown reason\") : reasons)\n",
+        "            + \". Change multiplier to retry.\";\n",
+        "        log(generationError);\n",
+        "        summary(generationError);\n",
+        "        return;\n"
+      ]
+    },
+    {
+      "from": 271,
+      "to": 275,
+      "insert": [
+        "    if (usesDlssG(applied))\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        sampleFrames += state.numFramesActuallyPresented;\n",
+        "        if (++sampleCount >= 30)\n",
+        [
+          477,
+          "        ",
+          "\n"
+        ],
+        "            char text[64]{};\n",
+        "            std::snprintf(text, sizeof(text), \"%.2fx presented over %u rendered frames.\",\n",
+        "                static_cast<double>(sampleFrames) / sampleCount, sampleCount);\n",
+        "            lastSample = text;\n",
+        "            if (!sampleLogged && sampleFrames > sampleCount)\n",
+        [
+          477,
+          "            ",
+          "\n"
+        ],
+        "                log(\"Streamline measured \" + lastSample);\n",
+        "                sampleLogged = true;\n",
+        [
+          481,
+          "            ",
+          "\n"
+        ],
+        "            sampleFrames = 0;\n",
+        "            sampleCount = 0;\n",
+        [
+          481,
+          "        ",
+          "\n"
+        ],
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        "    if (!refresh) return;\n",
+        "    if (settingFailed) return summary(\"Streamline rejected a mode. See ReShade.log.\");\n",
+        "    if (!generationError.empty()) return summary(generationError);\n",
+        "    if (!usesDlssG(chosen)) return summary(\"Frame generation 1x (Off).\");\n",
+        "    if (!canGenerate(chosen, maxMultiplier, dynamicSupported))\n",
+        "        return summary(\"DLSS-G selection unavailable. Maximum \" + std::to_string(maxMultiplier.load()) + \"x.\");\n",
+        "    if (!usesDlssG(applied))\n",
+        "        return summary(std::string(menuOpen ? \"DLSS-G paused in menu.\" : \"DLSS-G waiting for scene inputs.\")\n",
+        "            + (lastSample.empty() ? \"\" : \" Last run \" + lastSample));\n",
+        "    summary(lastSample.empty() ? \"Measuring DLSS-G.\" : lastSample);\n"
+      ]
+    },
+    {
+      "from": 323,
+      "to": 326,
+      "insert": [
+        "        check(api.isFeatureSupported(sl::kFeatureReflex, info), \"Checking NVIDIA Reflex support\");\n",
+        "        const auto support = api.isFeatureSupported(sl::kFeatureDLSS_G, info);\n",
+        "        hasDlssG = support == sl::Result::eOk;\n",
+        "        if (!hasDlssG)\n",
+        [
+          477,
+          "        ",
+          "\n"
+        ],
+        "            maxMultiplier = 1;\n",
+        "            report(support, \"Checking DLSS-G support\");\n",
+        "            if (preference == Reflex::Off)\n",
+        "                throw std::runtime_error(\"DLSS-G requires RTX 40 or newer, a recent driver and hardware-accelerated GPU scheduling.\");\n",
+        "            log(\"Starting Reflex without DLSS-G.\");\n",
+        [
+          481,
+          "        ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 343,
+      "to": 345,
+      "insert": [
+        "        if (hasDlssG)\n",
+        [
+          477,
+          "        ",
+          "\n"
+        ],
+        [
+          343,
+          "            ",
+          "\n"
+        ],
+        [
+          344,
+          "            ",
+          "\n"
+        ],
+        [
+          481,
+          "        ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 349,
+      "to": 354,
+      "insert": [
+        "        const auto initialMode = hasDlssG ? requested.load() : FrameGeneration::Off;\n",
+        "        appliedReflex = Reflex::Count;\n",
+        "        if (!applyReflex(effectiveReflex(preference, initialMode))) throw std::runtime_error(\"Cannot configure NVIDIA Reflex.\");\n"
+      ]
+    },
+    {
+      "from": 357,
+      "to": 357,
+      "insert": [
+        "        presented = sampleFrames = 0;\n",
+        "        sampleCount = 0;\n",
+        "        sampleLogged = suspended = settingFailed = false;\n",
+        "        generationError.clear();\n",
+        "        lastSample.clear();\n",
+        [
+          353,
+          "        ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 365,
+      "to": 365,
+      "insert": [
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "bool supportsFrameGeneration() noexcept\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    return hasDlssG;\n"
+      ]
+    },
+    {
+      "from": 390,
+      "to": 390,
+      "insert": [
+        "    hasDlssG = false;\n",
+        "    maxMultiplier = 0;\n",
+        "    dynamicSupported = false;\n",
+        "    menuOpen = false;\n"
+      ]
+    },
+    {
+      "from": 411,
+      "to": 413,
+      "insert": [
+        "bool needsTags() noexcept\n"
+      ]
+    },
+    {
+      "from": 414,
+      "to": 415,
+      "insert": [
+        "    return attached && !menuOpen && generationError.empty() && canGenerate(requested.load(), maxMultiplier, dynamicSupported);\n",
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "void beforeResize() noexcept\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        [
+          434,
+          "    ",
+          "\n"
+        ],
+        "    applyGeneration(FrameGeneration::Off, false);\n",
+        "    generationError.clear();\n",
+        "    previous.known = false;\n",
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "bool tag(ID3D12GraphicsCommandList* list, const Inputs& inputs, ID3D12Resource* depth, ID3D12Resource* motion,\n",
+        "    ID3D12Resource* hudless, ID3D12Resource* uiAlpha) noexcept\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    if (!needsTags() || !inputs.valid || !inputs.frame || !depth || !motion || !hudless || !uiAlpha) return false;\n",
+        "    const auto alphaDesc = uiAlpha->GetDesc();\n",
+        "    const auto colorDesc = hudless->GetDesc();\n",
+        "    if (alphaDesc.Format != DXGI_FORMAT_R8_UNORM || alphaDesc.Width != colorDesc.Width ||\n",
+        "        alphaDesc.Height != colorDesc.Height || !alphaDesc.Width || !alphaDesc.Height) return false;\n"
+      ]
+    },
+    {
+      "from": 417,
+      "to": 418,
+      "insert": [
+        "    if (!frameToken) return false;\n"
+      ]
+    },
+    {
+      "from": 422,
+      "to": 422,
+      "insert": [
+        "    sl::Resource alphaResource{sl::ResourceType::eTex2d, uiAlpha, D3D12_RESOURCE_STATE_COMMON};\n"
+      ]
+    },
+    {
+      "from": 423,
+      "to": 423,
+      "insert": [
+        "    const sl::Extent display{0, 0, static_cast<unsigned>(alphaDesc.Width), alphaDesc.Height};\n"
+      ]
+    },
+    {
+      "from": 426,
+      "to": 427,
+      "insert": [
+        "        {&hudlessResource, sl::kBufferTypeHUDLessColor, sl::ResourceLifecycle::eOnlyValidNow, &display},\n",
+        "        {&alphaResource, sl::kBufferTypeUIAlpha, sl::ResourceLifecycle::eOnlyValidNow, &display},\n"
+      ]
+    },
+    {
+      "from": 428,
+      "to": 430,
+      "insert": [
+        "    const auto result = api.setTags(*frameToken, Viewport, tags, static_cast<std::uint32_t>(std::size(tags)), list);\n",
+        "    report(result, \"Tagging the frame's inputs\");\n",
+        "    return result == sl::Result::eOk;\n"
+      ]
+    },
+    {
+      "from": 436,
+      "to": 438,
+      "insert": []
+    },
+    {
+      "from": 439,
+      "to": 439,
+      "insert": [
+        "    bool valid = inputs.valid && frameToken && needsTags();\n",
+        "    if (valid)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        const auto result = api.setConstants(constants(inputs.frame, inputs), *frameToken, Viewport);\n",
+        "        report(result, \"Setting the camera constants\");\n",
+        "        valid = result == sl::Result::eOk;\n",
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        "    applyMode(valid);\n"
+      ]
+    },
+    {
+      "from": 440,
+      "to": 442,
+      "insert": []
+    },
+    {
+      "from": 448,
+      "to": 451,
+      "insert": [
+        [
+          434,
+          "    ",
+          "\n"
+        ],
+        "    if (inputs.frame) marker(sl::PCLMarker::ePresentEnd, inputs.frame);\n",
+        [
+          437,
+          "    ",
+          "\n"
+        ],
+        "    if (!inputs.frame) return;\n"
+      ]
+    },
+    {
+      "from": 460,
+      "to": 461,
+      "insert": [
+        "void select(const upscaler::Settings& settings) noexcept\n"
+      ]
+    },
+    {
+      "from": 462,
+      "to": 464,
+      "insert": [
+        "    if (requested.exchange(settings.frameGeneration) != settings.frameGeneration)\n",
+        [
+          477,
+          "    ",
+          "\n"
+        ],
+        "        generationError.clear();\n",
+        "        lastSample.clear();\n",
+        "        sampleLogged = false;\n",
+        [
+          481,
+          "    ",
+          "\n"
+        ],
+        "    preference = settings.reflex;\n",
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "void setMenuOpen(bool open) noexcept\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    menuOpen = open;\n"
+      ]
+    }
+  ]
+}

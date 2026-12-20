@@ -1,0 +1,11 @@
+#pragma once
+// The RenoDX source is MIT licensed, see licenses/RenoDX-LICENSE.txt.
+namespace days_gone_dlss::upscaler::shaders
+{
+inline constexpr char Psycho11[] = R"renodx(
+@PSYCHO11@
+)renodx";
+inline constexpr char RenoDisplay[] = R"renodx(
+@RENO_DISPLAY@
+)renodx";
+}

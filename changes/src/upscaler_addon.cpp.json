@@ -1,0 +1,156 @@
+{
+  "base_sha256": "9a5aee3e745c859384e4304c724363acdf2c58c082b0aecca013536958873f53",
+  "result_sha256": "52f7a90a76bf5e9b9aae98b964250b8fe3f54fcff0ae8c09556c03f73a81fbc8",
+  "edits": [
+    {
+      "from": 7,
+      "to": 7,
+      "insert": [
+        "#include \"native_display.hpp\"\n"
+      ]
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "    \"Display.3 for RenoDX | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F7. See Credits in the ReShade panel.\";\n",
+        "#else\n",
+        "    \"Display.3 Standard | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F7. See Credits in the ReShade panel.\";\n",
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "insert": [
+        "bool panelOpen{}, overlayOpen{};\n"
+      ]
+    },
+    {
+      "from": 176,
+      "to": 176,
+      "insert": [
+        "            const bool installed = dg::display_tab::install(&dg::native_display::tick);\n",
+        "            upscaler::log(installed ? \"Display hooks installed for Steam 19221447.\" : \"Display hooks unavailable. Use F7.\");\n"
+      ]
+    },
+    {
+      "from": 188,
+      "to": 194,
+      "insert": [
+        "    dg::native_display::sync();\n",
+        "    const auto settings = upscaler::currentSettings();\n",
+        "    frame_generation::select(settings);\n",
+        "    const bool isMenu = dg::display_tab::menu_visible();\n",
+        "    const bool display = dg::display_tab::visible();\n",
+        "    static bool lastMenu{}, lastDisplay{};\n",
+        "    if (isMenu != lastMenu) upscaler::log(isMenu ? \"Menu visible.\" : \"Menu closed.\");\n",
+        "    if (display != lastDisplay) upscaler::log(display ? \"Display opened.\" : \"Display closed.\");\n",
+        "    lastMenu = isMenu;\n",
+        "    lastDisplay = display;\n",
+        "    frame_generation::setMenuOpen(isMenu || panelOpen || overlayOpen);\n",
+        "    fsr_frame_generation::select(settings.frameGeneration == upscaler::FrameGeneration::Fsr);\n"
+      ]
+    },
+    {
+      "from": 208,
+      "to": 208,
+      "insert": [
+        "    upscaler::setOutputHint(chain->get_color_space() == color_space::hdr10_pq);\n"
+      ]
+    },
+    {
+      "from": 218,
+      "to": 219,
+      "insert": [
+        "bool onOverlayChange(effect_runtime*, bool open, input_source)\n"
+      ]
+    },
+    {
+      "from": 220,
+      "to": 220,
+      "insert": [
+        "    overlayOpen = open;\n",
+        [
+          312,
+          "    ",
+          "\n"
+        ],
+        [
+          354,
+          "",
+          "\n"
+        ],
+        "\n",
+        "void onReshadeOverlay(effect_runtime* runtime)\n",
+        [
+          342,
+          "",
+          "\n"
+        ],
+        "    if (!engineReady || !nativeDevice || runtime->get_device()->get_api() != device_api::d3d11 ||\n",
+        "        reinterpret_cast<ID3D11Device*>(runtime->get_device()->get_native()) != nativeDevice) return;\n",
+        "    upscaler::displayPanel(runtime, panelOpen, overlayOpen, dg::display_tab::visible() && !dg::native_display::active());\n"
+      ]
+    },
+    {
+      "from": 257,
+      "to": 304,
+      "insert": []
+    },
+    {
+      "from": 315,
+      "to": 316,
+      "insert": []
+    },
+    {
+      "from": 323,
+      "to": 324,
+      "insert": [
+        "    frame_generation::select(settings);\n",
+        "    if (const auto mode = settings.frameGeneration; mode != upscaler::FrameGeneration::Off || settings.reflex != upscaler::Reflex::Off)\n"
+      ]
+    },
+    {
+      "from": 336,
+      "to": 336,
+      "insert": [
+        "    reshade::register_event<reshade::addon_event::reshade_open_overlay>(onOverlayChange);\n"
+      ]
+    },
+    {
+      "from": 337,
+      "to": 338,
+      "insert": [
+        "    if (engineReady)\n",
+        [
+          342,
+          "    ",
+          "\n"
+        ],
+        "        dg::display_tab::install(&dg::native_display::tick);\n",
+        "        upscaler::resume();\n",
+        [
+          354,
+          "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 343,
+      "to": 343,
+      "insert": [
+        "    dg::display_tab::uninstall();\n"
+      ]
+    },
+    {
+      "from": 352,
+      "to": 354,
+      "insert": [
+        "    panelOpen = overlayOpen = false;\n"
+      ]
+    }
+  ]
+}

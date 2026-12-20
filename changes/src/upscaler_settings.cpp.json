@@ -1,0 +1,99 @@
+{
+  "base_sha256": "3171228eb650ca4e9821947c25abf69639159ade25b9f1e0ced13a5364ed7add",
+  "result_sha256": "0f1d2cc7a342bb4efba7c633032c7be57364ab6cba2c896de0ff4b1e8070d903",
+  "edits": [
+    {
+      "from": 25,
+      "to": 25,
+      "insert": [
+        "constexpr std::string_view ReflexKeys[]{\"off\", \"on\", \"boost\"};\n",
+        "static_assert(std::size(ReflexKeys) == static_cast<std::size_t>(Reflex::Count));\n"
+      ]
+    },
+    {
+      "from": 98,
+      "to": 99,
+      "insert": [
+        "    case FrameGeneration::Off: return \"1x (Off)\";\n"
+      ]
+    },
+    {
+      "from": 106,
+      "to": 106,
+      "insert": [
+        [
+          106,
+          "    ",
+          "\n"
+        ],
+        [
+          256,
+          "    ",
+          "\n"
+        ],
+        [
+          256,
+          "",
+          "\n"
+        ],
+        "\n",
+        "std::string_view label(Reflex mode)\n",
+        [
+          250,
+          "",
+          "\n"
+        ],
+        [
+          96,
+          "    ",
+          "\n"
+        ],
+        [
+          250,
+          "    ",
+          "\n"
+        ],
+        "    case Reflex::Off: return \"Off\";\n",
+        "    case Reflex::On: return \"On\";\n",
+        "    case Reflex::Boost: return \"On + Boost\";\n"
+      ]
+    },
+    {
+      "from": 205,
+      "to": 205,
+      "insert": [
+        "            else if (value == \"1x\") settings.frameGeneration = FrameGeneration::Off;\n",
+        [
+          256,
+          "        ",
+          "\n"
+        ],
+        "        else if (key == \"reflex\")\n",
+        [
+          250,
+          "        ",
+          "\n"
+        ],
+        "            const auto found = std::find(std::begin(ReflexKeys), std::end(ReflexKeys), value);\n",
+        "            if (found != std::end(ReflexKeys))\n",
+        "                settings.reflex = static_cast<Reflex>(found - std::begin(ReflexKeys));\n"
+      ]
+    },
+    {
+      "from": 221,
+      "to": 223,
+      "insert": [
+        "        || settings.frameGeneration >= FrameGeneration::Count || settings.reflex >= Reflex::Count)\n",
+        "        throw std::runtime_error(\"Cannot save an unknown upscaling, frame generation or Reflex mode.\");\n"
+      ]
+    },
+    {
+      "from": 241,
+      "to": 242,
+      "insert": [
+        "            << \"\\nframe_generation=\" << FrameGenerationKeys[static_cast<std::size_t>(settings.frameGeneration)]\n",
+        "            << \"\\nreflex=\" << ReflexKeys[static_cast<std::size_t>(settings.reflex)] << '\\n';\n"
+      ]
+    }
+  ]
+}

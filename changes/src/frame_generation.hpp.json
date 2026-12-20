@@ -1,0 +1,55 @@
+{
+  "base_sha256": "86976a03fd1da53dc95f1ddb9a1ce0b633520ceebab4a51920db05486820d7e7",
+  "result_sha256": "2674d9a826dc38ac25497faf686ffdf99ef4ed71d6352d6864e54d0083b96188",
+  "edits": [
+    {
+      "from": 12,
+      "to": 12,
+      "insert": [
+        "\n",
+        "namespace days_gone_dlss::upscaler { struct Settings; }\n"
+      ]
+    },
+    {
+      "from": 38,
+      "to": 38,
+      "insert": [
+        "    ID3D11Texture2D* uiAlpha{};\n"
+      ]
+    },
+    {
+      "from": 45,
+      "to": 47,
+      "insert": [
+        "// Load Streamline for either Reflex or DLSS-G. Lack of DLSS-G support does not prevent Reflex.\n"
+      ]
+    },
+    {
+      "from": 48,
+      "to": 48,
+      "insert": [
+        "bool supportsFrameGeneration() noexcept;\n"
+      ]
+    },
+    {
+      "from": 68,
+      "to": 70,
+      "insert": [
+        "bool tag(ID3D12GraphicsCommandList* list, const Inputs& inputs, ID3D12Resource* depth, ID3D12Resource* motion,\n",
+        "    ID3D12Resource* hudless, ID3D12Resource* uiAlpha) noexcept;\n",
+        "bool needsTags() noexcept;\n",
+        "void beforeResize() noexcept;\n"
+      ]
+    },
+    {
+      "from": 75,
+      "to": 79,
+      "insert": [
+        "// Set the initial options before creating the presenter, then pass the latest settings every frame.\n",
+        "void select(const upscaler::Settings& settings) noexcept;\n",
+        "// Suppress interpolation while the Display or ReShade menu covers the scene.\n",
+        "void setMenuOpen(bool open) noexcept;\n"
+      ]
+    }
+  ]
+}

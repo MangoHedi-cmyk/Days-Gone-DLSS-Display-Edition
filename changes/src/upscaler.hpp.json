@@ -1,0 +1,27 @@
+{
+  "base_sha256": "78c422ce2c0d8c99a0a02f8b10f5a6c7ec2b6c07bc26d4380e926f46d0e22658",
+  "result_sha256": "91740f5ff93f6199221f430c5d5800eed49eb6815dc509ded16c51b04c76e58f",
+  "edits": [
+    {
+      "from": 17,
+      "to": 17,
+      "insert": [
+        "namespace reshade::api { struct effect_runtime; }\n"
+      ]
+    },
+    {
+      "from": 88,
+      "to": 88,
+      "insert": [
+        "void setOutputHint(bool pq) noexcept;\n"
+      ]
+    },
+    {
+      "from": 110,
+      "to": 110,
+      "insert": [
+        "void displayPanel(reshade::api::effect_runtime* runtime, bool& open, bool hostOpen, bool showShortcut);\n"
+      ]
+    }
+  ]
+}

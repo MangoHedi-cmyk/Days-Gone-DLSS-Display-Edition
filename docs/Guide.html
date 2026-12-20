@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days Gone DLSS · Display Edition guide</title>
+<style>
+:root{color-scheme:dark;--page:#101513;--sheet:#17201d;--rule:#34443d;--fg:#f0f3e8;--soft:#b6c7bd;--accent:#c0e78a;--gold:#ffda92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 "Segoe UI",sans-serif}
+main,header,nav,footer{width:min(960px,92%);margin:auto}
+header{padding:42px 0 15px}
+h1,h2,h3,p{margin:0 0 .65em}h1{font-size:clamp(34px,6.6vw,68px);font-weight:750;line-height:1.04;letter-spacing:-.05em}
+h2{font-size:clamp(24px,3.8vw,33px);letter-spacing:-.035em;font-weight:650;line-height:1.17}
+h3{font-size:18px;margin-top:1.3em}h2 span,.kicker{color:var(--accent);font:600 13px/1.3 "Consolas",monospace;letter-spacing:.09em;text-transform:uppercase}
+h2 span{display:block;margin-bottom:8px}.kicker{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.hero{font-size:19px;max-width:730px;color:var(--soft)}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;padding:16px 0;border-block:1px solid var(--rule)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}nav a{text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+section{padding:32px 0 25px;border-bottom:1px solid var(--rule)}
+.note{border-left:3px solid var(--gold);background:var(--sheet);padding:14px 19px;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-block:15px}
+.grid article{padding:19px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px}
+.grid strong{display:block;color:var(--accent);font-size:19px}
+.grid p{color:var(--soft);margin-top:5px;margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{font-size:15px;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--rule)}
+th{color:var(--accent);letter-spacing:.03em}td:first-child{width:24%;font-weight:600}li{margin:7px 0}li::marker{font-weight:bold;color:var(--accent)}
+code,kbd,pre{font:14px/1.55 Consolas,monospace;background:var(--sheet);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{padding:15px 20px;white-space:pre-wrap}kbd{border:1px solid var(--rule)}
+footer{color:var(--soft);font-size:14px;padding-block:28px 48px}
+@media print{ :root{color-scheme:light;--fg:#111;--page:white;--sheet:#f4f4f4;--accent:#304f26;--soft:#333;--gold:#846622;--rule:#ccc}nav{display:none}header,section,footer{padding-block:12px} body,th,td{font-size:11pt}tr,article,.note{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="kicker"><span>Display Edition</span><span>Windows x64 &nbsp; / &nbsp; 1.7.2-display.3</span></div>
+<h1>Days Gone DLSS</h1>
+<p class="hero">Choose native DLAA or DLSS upscaling, set Frame Generation and tune Reflex from <strong>Options → Display</strong>.</p>
+<p><strong>Both editions require a separate installation of <a href="https://reshade.me/#download">ReShade with full add-on support</a>.</strong> Standard uses the game’s color processing. The RenoDX edition requires a separate <a href="https://github.com/OopyDoopy/renodx/releases/tag/snapshot">Days Gone RenoDX add-on</a>. Both ZIPs include all seven NVIDIA runtime DLLs.</p>
+</header>
+<nav aria-label="Sections"><a href="#install">Install</a><a href="#start">Starting settings</a><a href="#controls">Seven controls</a><a href="#verify">Verify</a><a href="#help">Troubleshooting</a><a href="#remove">Remove</a><a href="#source">Contents</a></nav>
+<main>
+<section id="install">
+<h2><span>01 · Setup</span>Install one edition</h2>
+<p>This build targets <strong>Days Gone 1.13 on Steam, build 19221447</strong>. It requires an NVIDIA RTX GPU with a current driver and <a href="https://reshade.me/#download">ReShade with full add-on support</a>. For Frame Generation, enable hardware-accelerated GPU scheduling in Windows. The presentation bridge needs Direct3D 12 on the same GPU. RTX 40 supports 2× and RTX 50 supports up to 6× with a compatible driver. Use 1× on RTX 20 or 30. Check the maximum multiplier on your system in the F7 panel.</p>
+<ol>
+<li>Read the <a href="Runtime-Terms.txt">runtime terms</a> and the original licenses in your ZIP before installing. Exit Days Gone. In Steam, open the game's <b>Manage → Browse local files</b>. Go to <code>BendGame\Binaries\Win64</code> and locate <code>DaysGone.exe</code>.</li>
+<li>Back up any filenames already present from the archive’s Win64 folder. Keep the backup outside the game. Check ownership before replacing any shared DLL.</li>
+<li>If full add-on ReShade is already working, keep it. Otherwise choose the <b>full add-on</b> installer, select DaysGone.exe, and pick <b>DirectX 10/11/12</b>. Effect packs are optional. The reference setup uses ReShade 6.9.1.</li>
+<li>Extract the ZIP. Copy the <strong>nine files inside Win64</strong> directly beside DaysGone.exe. Preserve your old <code>DaysGoneDLSS.ini</code> when updating if you want to keep your selections.</li>
+<li><b>Standard</b> works with the game’s own SDR or HDR output. Keep RenoDX outside active ReShade add-on paths when using this edition. <b>RenoDX edition</b> needs exactly one separately downloaded <a href="https://github.com/OopyDoopy/renodx/releases/download/snapshot/renodx-daysgone.addon64">renodx-daysgone.addon64</a> in the executable directory or your configured add-on directory. The author’s snapshot changes over time. Preserve your existing setup if it matches the tested version.</li>
+<li>Start the game normally through Steam. Open <strong>Options → Display</strong> and scroll past the original <b>Apply</b> row. The seven added settings save automatically after about half a second.</li>
+</ol>
+<div class="note"><strong>Updating from a previous build?</strong> Replace the add-on and all seven NVIDIA runtime DLLs together. The standard and RenoDX versions share a filename. Never load both at once.</div>
+</section>
+<section id="start">
+<h2><span>02 · Quick start</span>Choose an image and a frame rate</h2>
+<div class="grid">
+<article><strong>Native detail</strong><p>DLAA · 2× · Reflex On</p><p>Start here for a full-resolution image. Use 1× to compare with generation off.</p></article>
+<article><strong>More GPU headroom</strong><p>Quality · 2× · Reflex On</p><p>Reduces the scene resolution. Try this first if 4K DLAA feels heavy.</p></article>
+<article><strong>High refresh rate</strong><p>Quality · Dynamic · Reflex On</p><p>On supported hardware, let Streamline select the multiplier. Try a fixed multiplier for comparison.</p></article>
+</div>
+<p>The fresh INI starts at DLAA, 2×, Reflex On, Default preset, 33% sharpness, 75% Custom Scale and zero Texture Bias. Aim for smooth motion and good control response before increasing generation. An extra displayed frame does not sample a new player input.</p>
+</section>
+<section id="controls">
+<h2><span>03 · Reference</span>What the seven controls change</h2>
+<table><thead><tr><th>Display option</th><th>How to use it</th></tr></thead><tbody>
+<tr><td>NVIDIA DLSS</td><td>Off restores game TAA and sets 1×. DLAA uses native resolution. Quality, Balanced, Performance and Ultra Performance progressively reduce input resolution. Custom uses your percentage. This setting temporarily takes priority over game Render Scale.</td></tr>
+<tr><td>Frame Generation</td><td>1× is off. At 2×, one render can produce one extra frame. At 6×, one render can produce five extra frames. 3×, 4× and 5× follow the same rule. Dynamic targets the refresh rate. Choosing generation when DLSS is off enables DLAA. Hardware and driver support determine availability.</td></tr>
+<tr><td>NVIDIA Reflex</td><td>Off, On, or On + Boost. Generation requires On or Boost. At 1× your independent choice becomes available again. Boost can keep GPU clocks higher and increase power use.</td></tr>
+<tr><td>DLSS Preset</td><td>This controls reconstruction only. Default lets NVIDIA choose the model. J, K, L and M request individual presets. Start with Default and compare moving foliage, fine wires and the edges of the bike. The DLL and driver decide which model is applied.</td></tr>
+<tr><td>DLSS Sharpness</td><td>Drag the native slider or use left/right. The range is 0–100% in one-percent increments. Zero disables the add-on's post-reconstruction RCAS sharpening. Lower it if edges acquire bright outlines. The F7 slider edits the same saved value.</td></tr>
+<tr><td>Custom Scale</td><td>Applies in Custom mode. The value is 33–100% of each output dimension. A 75% scale at 4K renders 2880×1620, roughly 56% of the output pixels.</td></tr>
+<tr><td>Texture Bias</td><td>Adjusts mip selection from −2.00 to +1.00 relative to the automatic scale bias. Negative values favor detail and can cause shimmer. Positive values soften textures. Zero is a neutral starting point.</td></tr>
+</tbody></table>
+<h3>Frame Generation Preset B</h3>
+<p>In NVIDIA App, check <b>Graphics → Days Gone → DLSS Override – Model Presets → Frame Generation</b>. Select Preset B if offered, apply and restart. Availability varies by title and driver. The add-on supplies HUD-free color and full-resolution UI opacity, and requests UI recomposition. The driver selects the model. The mod does not change NVIDIA profiles. A successful request and a measured multiplier do not establish which model ran.</p>
+<h3>Example inputs at 3840×2160</h3>
+<p>DLAA uses 3840×2160. Quality targets 2560×1440, Balanced about 2227×1253, Performance 1920×1080 and Ultra Performance about 1280×720. The engine can round dimensions. The log shows the actual sizes.</p>
+<h3>Manual configuration</h3>
+<p>Close the game before editing <code>DaysGoneDLSS.ini</code>. This example matches the packaged defaults.</p>
+<pre>upscaler=dlss
+quality=dlaa
+custom_scale=0.75
+preset=0
+mip_bias_offset=0
+sharpness=0.33
+frame_generation=2x
+reflex=on</pre>
+<p>Quality accepts <code>off</code>, <code>dlaa</code>, <code>quality</code>, <code>balanced</code>, <code>performance</code>, <code>ultra_performance</code> or <code>custom</code>. Preset 0 is Default. 10–13 map to J–M. Generation accepts <code>off</code>, <code>2x</code> through <code>6x</code> or <code>dynamic</code>. Reflex accepts <code>off</code>, <code>on</code> or <code>boost</code>. Sharpness and Custom Scale use fractions.</p>
+</section>
+<section id="verify">
+<h2><span>04 · Verification</span>Check a gameplay sample</h2>
+<p>Close Display, the ReShade overlay and the F7 panel. Move through a scene for 15–30 seconds. Press <kbd>F7</kbd> for the status panel. Generation pauses in detected menus and while the overlays are open, so look for the <b>last run</b> result. Close with F7 or Escape.</p>
+<ol>
+<li>In <code>DaysGoneDLSS.log</code>, find the last <b>Display.3</b> banner and confirm the edition. Older sessions remain in the file. Check for increasing DLSS passes and the expected input and output sizes.</li>
+<li>Normal gameplay should report <b>depth/motion 1, HUD-free 1, camera 1</b>. The add-on sends a separate frame without the interface for interpolation. Check ReShade.log for “Streamline accepted UI recomposition” when enabling generation.</li>
+<li>A result such as <b>2.00x presented over 30 rendered frames</b> means 60 presentations for 30 renders. The first sample can include warm-up. VSync, a frame cap and the display refresh rate limit what reaches the screen.</li>
+<li>Check <code>ReShade.log</code> for add-on loading, Reflex mode changes and measured ratios. <code>sl.log</code> records Streamline interpolation changes. A reported maximum is a capability limit.</li>
+</ol>
+</section>
+<section id="help">
+<h2><span>05 · Troubleshooting</span>Common symptoms</h2>
+<h3>The controls are missing</h3>
+<p>Check for a nested Win64 folder, ReShade full add-on support, an enabled Days Gone DLSS add-on and the supported game build. If the menu layout check fails, use F7. The game widgets have English labels.</p>
+<h3>Frame Generation stays at 1×</h3>
+<p>Leave the menus and select a supported mode. If both generation and Reflex were off when the game started, enable them and restart once to load the presentation bridge. Check Windows GPU scheduling, the active driver and Streamline's reported maximum. A third-party limiter can affect pacing or Reflex Sleep.</p>
+<h3>The log mentions game TAA</h3>
+<p>When switching resolution, a few frames can use the original TAA while the engine rebuilds its buffers. Compare two samples at the same settings. The counter is cumulative. A count that keeps climbing during steady gameplay needs investigation.</p>
+<h3>HDR looks different</h3>
+<p>Standard uses the original color transform. Check Windows HDR and game HDR. For RenoDX, check peak brightness and scene and interface white in the current log. The tested Days Gone RenoDX version is 0.2026.1214.920. Other versions may change shader identifiers.</p>
+<pre>RenoDX add-on SHA-256
+4B2D59AE350779DBE8A2A059F19B16297926000787EC8EA51A33859DB6A7405F</pre><p>A different hash means you have a different file.</p>
+<h3>Crash on exit</h3>
+<p>Earlier builds, including display.2 with 310.9.16, recorded an exit crash inside nvngx_dlssg.dll. A fix for that exit issue has not been established. If it recurs, preserve the three logs and record the last settings used.</p>
+</section>
+<section id="remove">
+<h2><span>06 · Maintenance</span>Switch or remove</h2>
+<p>Exit Days Gone. To disable only the DLSS mod, move <code>DaysGoneDLSS.addon64</code> outside the game directory. For a full reversal, compare the archive’s Win64 file list with your backup. Move only files that this install added, restore original versions of replaced files and keep any libraries other mods use.</p>
+<p>When switching to Standard, move the Days Gone RenoDX add-on outside all ReShade search paths first. To switch to RenoDX, use its add-on and the matching DaysGoneDLSS.addon64. The INI can stay. Restore any driver override you set separately in NVIDIA App. Leave ReShade, your presets and unrelated mods in place.</p>
+</section>
+<section id="source">
+<h2><span>07 · Reference</span>What ships in the ZIP</h2>
+<p><b>Win64</b> contains the compiled add-on, fresh settings and seven NVIDIA runtime DLLs. The RenoDX edition includes the compiled color transform needed for compatibility. Obtain the actual RenoDX add-on separately. No game assets, personal presets, saves, driver overrides, ReShade loader or unrelated GPU mods are packaged.</p>
+<p>DLAA and Super Resolution run via <a href="https://github.com/NVIDIA/DLSS/releases/tag/v310.9.16">NVIDIA DLSS 310.9.16</a> using NGX on Direct3D 11. Frame Generation, Reflex and PC Latency markers use <a href="https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16">Streamline 2.14.16</a> on a Direct3D 12 presentation bridge. The game renderer stays on Direct3D 11.</p>
+<h3>Where the motion vectors come from</h3>
+<p>The integrated motion shader reads object velocity supplied by the game. It uses depth and camera reprojection for pixels without object velocity and converts displacement to render pixels. There is no separate motion-vector download, ReShade effect pack or additional injector to install.</p>
+<h3>Credits</h3>
+<p>NVIDIA RTX · NVIDIA DLSS and NGX · NVIDIA Reflex · NVIDIA Streamline<br>This software contains source code provided by NVIDIA Corporation.</p>
+<p>Based on <a href="https://www.nexusmods.com/daysgone/mods/1005">Days Gone DLSS by Bustanity</a>. RenoDX integration credits go to <a href="https://github.com/OopyDoopy/renodx/releases/tag/snapshot">OopyDoopy (Jon)</a>, Carlos Lopez Jr. and the <a href="https://github.com/clshortfuse/renodx">RenoDX project</a>. See Licenses for the original notices.</p>
+<p>The archive contains <code>SHA256SUMS.txt</code> for checking file integrity. See <a href="Runtime-Terms.txt">runtime terms</a> and the original notices supplied with the compiled application. The source change set and build instructions are distributed separately.</p>
+</section>
+</main>
+<footer>Unofficial community modification · Display Edition · <a href="#top">Back to top</a></footer>
+</body></html>

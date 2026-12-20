@@ -1,0 +1,525 @@
+{
+  "base_sha256": "87c03f55fe66dddbca9beef8daad95d2b088ed3d04f450a0be8fa079ac6f0204",
+  "result_sha256": "ac616fcc9af7533c905a43f34b0b518dcec70656b77f813ae162fc5585bc0502",
+  "edits": [
+    {
+      "from": 2,
+      "to": 2,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "#include \"renodx_shader.hpp\"\n",
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 14,
+      "to": 14,
+      "insert": [
+        "#include <reshade.hpp>\n"
+      ]
+    },
+    {
+      "from": 83,
+      "to": 83,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "// RenoDX Days Gone v0.2026.1214.920 replaces shader bytecode before ReShade\n",
+        "// emits init_pipeline. Keep the replacement installed and classify its exact\n",
+        "// DXBC header. No edits to RenoDX or the engine's original shader cache.\n",
+        "struct RenoMatch { std::size_t slot; std::array<std::uint8_t,16> hash; };\n",
+        "constexpr RenoMatch RenoShaders[]{\n",
+        "    {0, dxbcHash(\"1140e1e03f314f4d605b84c43cf1f5c9\")}, // output_sdr 242D9D62\n",
+        "    {1, dxbcHash(\"d2f03949aff6d849d47b311f9def08b9\")}, // output EA0AC88E\n",
+        "    {2, dxbcHash(\"221b164521d97ca874f6c11d1e4ad2aa\")}, // taa_upscale 8AEEB67D\n",
+        "    {6, dxbcHash(\"2b2ff3ce95df086af1a80a4c8d9ad3b1\")}, // output_upscale 2D203371\n",
+        [
+          1712,
+          "",
+          "\n"
+        ],
+        "std::size_t renoSlot(const std::uint8_t* checksum)\n",
+        [
+          2223,
+          "",
+          "\n"
+        ],
+        "    for (const auto& entry : RenoShaders)\n",
+        "        if (std::equal(entry.hash.begin(), entry.hash.end(), checksum)) return entry.slot;\n",
+        [
+          760,
+          "    ",
+          "\n"
+        ],
+        [
+          2232,
+          "",
+          "\n"
+        ],
+        "\n",
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 353,
+      "to": 353,
+      "insert": [
+        "ComPtr<ID3D11Buffer> renoConstants;\n",
+        "#if DG_WITH_RENODX\n",
+        "bool renoLoaded{};\n",
+        "std::atomic<bool> renoSeen{};\n",
+        "std::uint64_t renoRefresh{};\n",
+        "std::array<float, 16> renoProfile{};\n",
+        "#else\n",
+        "constexpr bool renoLoaded = false;\n",
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 357,
+      "to": 358,
+      "insert": [
+        "Hudless hudless, uiOpacity;\n"
+      ]
+    },
+    {
+      "from": 614,
+      "to": 615,
+      "insert": [
+        "        // Reflex still needs the actual presented frame ID when the game uses its own TAA.\n",
+        "        if (fullJitter || frame_generation::running() || (rayTracingArmed() && ray_tracing::wanted()))\n",
+        "            enqueueView(commandList, capture);\n"
+      ]
+    },
+    {
+      "from": 702,
+      "to": 703,
+      "insert": [
+        "    // A local D3D11 proxy (for example SCSKiller) can have the same base\n",
+        "    // name. Only Windows' actual runtime owns the shader vtables.\n",
+        "    static const HMODULE runtime = []{\n",
+        "        wchar_t path[MAX_PATH]{};\n",
+        "        const auto n = GetSystemDirectoryW(path, MAX_PATH);\n",
+        "        if (!n || n >= MAX_PATH) return HMODULE{};\n",
+        "        return GetModuleHandleW((std::wstring(path) + L\"\\\\d3d11.dll\").c_str());\n",
+        "    }();\n"
+      ]
+    },
+    {
+      "from": 737,
+      "to": 737,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "                else if (build->version == 113 && renoSlot(header.data() + 4) == slot) {\n",
+        "                    renoSeen = true;\n",
+        "                    verified = true;\n",
+        [
+          2232,
+          "                ",
+          "\n"
+        ],
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 786,
+      "to": 787,
+      "insert": [
+        "ComPtr<ID3DBlob> compile(std::string_view source, const char* name, const char* profile, bool reno = false)\n"
+      ]
+    },
+    {
+      "from": 789,
+      "to": 789,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "    if (reno) {\n",
+        "        text += shaders::Psycho11;\n",
+        "        text += shaders::RenoDisplay;\n",
+        [
+          2232,
+          "    ",
+          "\n"
+        ],
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 791,
+      "to": 792,
+      "insert": [
+        "    const D3D_SHADER_MACRO defines[]{{\"GAME_VERSION\", version.c_str()}, {\"DG_RENO\", reno ? \"1\" : \"0\"}, {}};\n"
+      ]
+    },
+    {
+      "from": 813,
+      "to": 813,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "// A replacement dispatch can run before RenoDX's own draw callback. Read\n",
+        "// the same profile via ReShade's config API, so no pointer into another\n",
+        "// add-on, previous-frame constant buffer, or specific load order is required.\n",
+        "void refreshRenoProfile(ID3D11DeviceContext* context)\n",
+        [
+          2223,
+          "",
+          "\n"
+        ],
+        "    if (!renoConstants) return;\n",
+        [
+          2000,
+          "    ",
+          "\n"
+        ],
+        "    if (now < renoRefresh) return;\n",
+        "    renoRefresh = now + 250;\n",
+        "    int number = 1;\n",
+        "    reshade::get_config_value(nullptr, \"renodx\", \"SelectedProfile\", number);\n",
+        "    const auto section = \"renodx-preset\" + std::to_string(std::clamp(number, 1, 3));\n",
+        "    const auto read = [&](const char* key, float fallback, float low, float high)\n",
+        [
+          2223,
+          "    ",
+          "\n"
+        ],
+        "        float value{};\n",
+        "        return reshade::get_config_value(nullptr, section.c_str(), key, value) && std::isfinite(value)\n",
+        "            ? std::clamp(value, low, high) : fallback;\n",
+        [
+          1712,
+          "    ",
+          "\n"
+        ],
+        "    const auto amount = [&](const char* key){ return read(key, 50, 0, 100) * .02f; };\n",
+        "    std::array<float,16> profile{\n",
+        "        read(\"ToneMapPeakNits\", 1000, 80, 10000), read(\"ToneMapGameNits\", 203, 1, 10000),\n",
+        "        read(\"ToneMapUINits\", 203, 1, 10000), read(\"ToneMapType\", 2, 0, 2),\n",
+        "        read(\"ToneMapHueCorrection\", 50, 0, 100) * .01f, read(\"GammaCorrection\", 1, 0, 2),\n",
+        "        read(\"ColorGradeExposure\", 1, 0, 2), amount(\"ColorGradeHighlights\"),\n",
+        "        amount(\"ColorGradeShadows\"), amount(\"ColorGradeContrast\"), amount(\"ColorGradeSaturation\"),\n",
+        "        amount(\"ColorGradeHighlightSaturation\"), std::max(.000001f, read(\"ColorGradeBlowout\", 0, 0, 100) * .01f),\n",
+        "        read(\"TonemapUnderUI\", 1, 0, 1), 0, 0\n",
+        [
+          1712,
+          "    ",
+          "\n"
+        ],
+        "    if (profile == renoProfile) return;\n",
+        "    context->UpdateSubresource(renoConstants.Get(), 0, nullptr, profile.data(), 0, 0);\n",
+        "    renoProfile = profile;\n",
+        "    log(\"RenoDX HDR profile \" + std::to_string(number) + \": peak \" + std::to_string(profile[0]) +\n",
+        "        \", scene \" + std::to_string(profile[1]) + \", UI \" + std::to_string(profile[2]) +\n",
+        "        \" nits, tone mapper \" + std::to_string(profile[3]) + \".\");\n",
+        [
+          2232,
+          "",
+          "\n"
+        ],
+        "\n",
+        "#else\n",
+        "void refreshRenoProfile(ID3D11DeviceContext*) {}\n",
+        "#endif\n",
+        "\n"
+      ]
+    },
+    {
+      "from": 815,
+      "to": 815,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "    renoLoaded = build->version == 113 && (renoSeen.load() || GetModuleHandleW(L\"renodx-daysgone.addon64\"));\n",
+        "    if (renoLoaded)\n",
+        [
+          2223,
+          "    ",
+          "\n"
+        ],
+        "        renoConstants = constantBuffer(sizeof(renoProfile));\n",
+        "        renoProfile = {};\n",
+        "        renoRefresh = 0;\n",
+        "        log(\"Using RenoDX-compatible DLSS compositing for HDR.\");\n",
+        [
+          2232,
+          "    ",
+          "\n"
+        ],
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 819,
+      "to": 820,
+      "insert": [
+        "    code = compile(shaders::CompositeCompute, \"dlss-composite-cs\", \"cs_5_0\", renoLoaded);\n"
+      ]
+    },
+    {
+      "from": 821,
+      "to": 822,
+      "insert": [
+        "    code = compile(shaders::CompositePixel, \"dlss-composite-ps\", \"ps_5_0\", renoLoaded);\n"
+      ]
+    },
+    {
+      "from": 888,
+      "to": 889,
+      "insert": [
+        "    if (hudless.texture && uiOpacity.access && hudless.desc.Width == wanted.Width &&\n",
+        "        hudless.desc.Height == wanted.Height && hudless.desc.Format == wanted.Format)\n"
+      ]
+    },
+    {
+      "from": 892,
+      "to": 892,
+      "insert": [
+        "    uiOpacity = {};\n"
+      ]
+    },
+    {
+      "from": 906,
+      "to": 906,
+      "insert": [
+        "    // The alpha-only input must have the display extent even when DLSS renders\n",
+        "    // at a much lower resolution. Use the actual game's UI opacity, not the\n",
+        "    // PQ output alpha, which contains a copy of the red channel in this game.\n",
+        "    description.Format = DXGI_FORMAT_R8_UNORM;\n",
+        "    description.BindFlags |= D3D11_BIND_SHADER_RESOURCE;\n",
+        "    check(device->CreateTexture2D(&description, nullptr, uiOpacity.texture.GetAddressOf()), \"Creating the UI alpha texture\");\n",
+        "    check(device->CreateRenderTargetView(uiOpacity.texture.Get(), nullptr, uiOpacity.target.GetAddressOf()), \"Creating the UI alpha RTV\");\n",
+        "    check(device->CreateUnorderedAccessView(uiOpacity.texture.Get(), nullptr, uiOpacity.access.GetAddressOf()), \"Creating the UI alpha UAV\");\n",
+        "    uiOpacity.desc = description;\n",
+        "    log(\"HUD-free color and R8 UI opacity ready at \" + std::to_string(wanted.Width) + \"x\" + std::to_string(wanted.Height) + \".\");\n"
+      ]
+    },
+    {
+      "from": 1340,
+      "to": 1341,
+      "insert": [
+        "            ID3D11UnorderedAccessView* outputs[]{gameOutput.Get(), frame.hudless ? hudless.access.Get() : nullptr,\n",
+        "                frame.hudless ? uiOpacity.access.Get() : nullptr};\n"
+      ]
+    },
+    {
+      "from": 1343,
+      "to": 1343,
+      "insert": [
+        "            if (renoConstants) context->CSSetConstantBuffers(12, 1, renoConstants.GetAddressOf());\n"
+      ]
+    },
+    {
+      "from": 1393,
+      "to": 1393,
+      "insert": [
+        "    ComPtr<ID3D11Buffer> previousProfile;\n",
+        "    if (renoConstants)\n",
+        [
+          2223,
+          "    ",
+          "\n"
+        ],
+        "        context->PSGetConstantBuffers(12, 1, previousProfile.GetAddressOf());\n",
+        "        context->PSSetConstantBuffers(12, 1, renoConstants.GetAddressOf());\n",
+        [
+          2232,
+          "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 1394,
+      "to": 1395,
+      "insert": [
+        "    // The two auxiliary render targets are output-resolution scene color and UI opacity.\n"
+      ]
+    },
+    {
+      "from": 1400,
+      "to": 1403,
+      "insert": [
+        "        frame.hudless = gameTargets[0] && std::none_of(gameTargets.begin() + 1, gameTargets.end(),\n",
+        "            [](const auto* target) { return target != nullptr; }) && ensureHudless(gameTargets[0]);\n",
+        "        ID3D11RenderTargetView* targets[]{gameTargets[0], hudless.target.Get(), uiOpacity.target.Get()};\n",
+        "        if (frame.hudless) context->OMSetRenderTargets(3, targets, gameDepth);\n"
+      ]
+    },
+    {
+      "from": 1413,
+      "to": 1413,
+      "insert": [
+        "    if (renoConstants) context->PSSetConstantBuffers(12, 1, previousProfile.GetAddressOf());\n"
+      ]
+    },
+    {
+      "from": 1514,
+      "to": 1514,
+      "insert": [
+        "    uiOpacity = {};\n"
+      ]
+    },
+    {
+      "from": 1535,
+      "to": 1535,
+      "insert": [
+        "    renoConstants.Reset();\n",
+        "#if DG_WITH_RENODX\n",
+        "    renoSeen = false;\n",
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 1606,
+      "to": 1606,
+      "insert": [
+        "    bool logSelection = false;\n"
+      ]
+    },
+    {
+      "from": 1608,
+      "to": 1608,
+      "insert": [
+        "        logSelection = settings.quality != wanted.quality || settings.preset != wanted.preset ||\n",
+        "                       settings.frameGeneration != wanted.frameGeneration || settings.reflex != wanted.reflex;\n"
+      ]
+    },
+    {
+      "from": 1615,
+      "to": 1615,
+      "insert": [
+        "    if (logSelection) log(\"Requested \" + std::string(label(wanted.quality, wanted.upscaler)) + \", \" +\n",
+        "        std::string(label(wanted.frameGeneration)) + \", Reflex \" +\n",
+        "        std::string(label(effectiveReflex(wanted.reflex, wanted.frameGeneration))) + \".\");\n"
+      ]
+    },
+    {
+      "from": 1629,
+      "to": 1630,
+      "insert": [
+        "    try {\n",
+        "        saveSettings(settingsPath, unsaved);\n",
+        "        log(\"NVIDIA settings saved. Sharpness \" +\n",
+        "            std::to_string(static_cast<unsigned>(std::lround(unsaved.sharpness * 100))) + \"%.\");\n",
+        [
+          2232,
+          "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 1688,
+      "to": 1688,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "    log(\"Display.3 RenoDX edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
+        "#else\n",
+        "    log(\"Display.3 Standard edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
+        "    if (GetModuleHandleW(L\"renodx-daysgone.addon64\"))\n",
+        "        throw std::runtime_error(\"RenoDX Days Gone is active. Install the RenoDX edition of Days Gone DLSS.\");\n",
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 1818,
+      "to": 1818,
+      "insert": [
+        "        refreshRenoProfile(context);\n"
+      ]
+    },
+    {
+      "from": 1846,
+      "to": 1846,
+      "insert": [
+        "\n",
+        "void setOutputHint(bool pq) noexcept\n",
+        [
+          2223,
+          "",
+          "\n"
+        ],
+        "    // When the game starts below native resolution the first temporal\n",
+        "    // shader is common to SDR and HDR. Seed the mode before the first copy.\n",
+        "    if (!evaluations && pq) hdrOutput = true;\n",
+        [
+          2232,
+          "",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 1956,
+      "to": 1956,
+      "insert": [
+        "#if DG_WITH_RENODX\n",
+        "    if (build->version == 113)\n",
+        "        if (const auto alias = renoSlot(bytes + 4); alias != NoSlot)\n",
+        [
+          2223,
+          "        ",
+          "\n"
+        ],
+        "            renoSeen = true;\n",
+        "            try { remember(alias, ComPtr<IUnknown>(shader), \"RenoDX replacement, DXBC verified\"); }\n",
+        [
+          1960,
+          "            ",
+          "\n"
+        ],
+        [
+          2150,
+          "            ",
+          "\n"
+        ],
+        [
+          2232,
+          "        ",
+          "\n"
+        ],
+        "#endif\n"
+      ]
+    },
+    {
+      "from": 2130,
+      "to": 2130,
+      "insert": [
+        "    inputs.uiAlpha = uiOpacity.texture.Get();\n"
+      ]
+    },
+    {
+      "from": 2157,
+      "to": 2157,
+      "insert": [
+        "        refreshRenoProfile(immediate);\n"
+      ]
+    },
+    {
+      "from": 2178,
+      "to": 2178,
+      "insert": [
+        "        static ULONGLONG nextReport{};\n",
+        [
+          2000,
+          "        ",
+          "\n"
+        ],
+        "        if (now >= nextReport)\n",
+        [
+          2223,
+          "        ",
+          "\n"
+        ],
+        "            nextReport = now + (frame.index < 12000 ? 5000 : 30000);\n",
+        "            log(std::string(\"Render check: \") + (shadersReady() ? \"shaders ready\" : \"waiting for shaders\")\n",
+        "                + \", \" + (hdrOutput ? \"HDR\" : \"SDR\") + \", DLSS passes \" + std::to_string(evaluations)\n",
+        "                + \", depth/motion \" + std::to_string(frame.motion) + \", HUD-free \" + std::to_string(frame.hudless)\n",
+        "                + \", camera \" + std::to_string(lastUsedView.cameraKnown) + \", generation: \"\n",
+        "                + (frame_generation::running() ? frame_generation::status() : \"Streamline inactive.\"));\n",
+        [
+          2232,
+          "        ",
+          "\n"
+        ]
+      ]
+    }
+  ]
+}
