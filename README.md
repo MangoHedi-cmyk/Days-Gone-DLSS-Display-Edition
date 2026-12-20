@@ -1,5 +1,11 @@
 # Days Gone DLSS · Display Edition
 
+**Original mod by [Bustanity](https://github.com/teemupynnonen/days-gone-dlss).** This is an unofficial modification of [Days Gone DLSS 1.7.2](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477). Copyright © 2026 Bustanity. [Original MIT license and credits](NOTICE.md).
+
+Bustanity implemented the game integration for DLSS Super Resolution, DLAA, Frame Generation up to 6× and Dynamic, and Reflex. The original mod also supplies the motion vectors, depth, HUD-free color, Direct3D 12 presentation bridge and ReShade controls.
+
+Display Edition adds seven controls to the game's Display menu, a native sharpness slider, independent Reflex modes, an F7 panel and specific fixes for the Days Gone RenoDX shaders. It also supplies a UI opacity mask to Streamline and updates the NVIDIA runtimes. This repository contains the changes against the original release. [See the version history](CHANGELOG.md).
+
 **Windows x64 · Days Gone 1.13 on Steam (build 19221447) · v1.7.2-display.3**
 
 Use DLAA at native resolution or DLSS Super Resolution, adjust sharpening and control Frame Generation and NVIDIA Reflex from **Options → Display**. Scroll below the original Apply row. Press **F7** for settings and runtime diagnostics.
@@ -17,7 +23,7 @@ Use DLAA at native resolution or DLSS Super Resolution, adjust sharpening and co
 
 **RenoDX users** need exactly one [renodx-daysgone.addon64](https://github.com/OopyDoopy/renodx/releases/download/snapshot/renodx-daysgone.addon64). The snapshot changes over time. The tested version is 0.2026.1214.920 with SHA-256 `4B2D59AE350779DBE8A2A059F19B16297926000787EC8EA51A33859DB6A7405F`. Other revisions may change the shaders. The compatibility build includes a compiled color transform from the credited RenoDX project. It does not supply the RenoDX add-on or presets.
 
-**Motion vectors are handled internally.** The add-on reads the game's depth and encoded object velocity, decodes moving pixels, and computes camera motion from depth and the previous and current camera transforms for the other pixels. No separate motion-vector shader, ReShade effect pack, third-party upscaler, frame limiter or mod loader beyond full add-on ReShade is required.
+**Motion vectors come from Bustanity’s integration.** The add-on reads the game's depth and encoded object velocity, decodes moving pixels, and computes camera motion from depth and the previous and current camera transforms for the other pixels. Neither edition requires iMMERSE Launchpad, Uplift or a separate effect pack.
 
 ## Installation
 

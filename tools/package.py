@@ -44,6 +44,13 @@ def instructions(edition):
     return f"""Days Gone DLSS | {edition} edition | {TAG}
 Steam 1.13 build 19221447 | Windows x64 | NVIDIA RTX
 
+Original Days Gone DLSS 1.7.2 by Bustanity. Copyright (c) 2026 Bustanity.
+https://github.com/teemupynnonen/days-gone-dlss
+This is an unofficial modification. See Licenses/LICENSE for the original
+MIT license. Bustanity implemented the game's DLSS, DLAA, Frame Generation,
+Reflex and motion-vector integration. Display Edition extends it with
+in-game controls, separate Reflex modes, UI opacity and RenoDX support.
+
 READ FIRST
 Read Runtime-Terms.txt and the applicable licenses in Licenses before use.
 Open Guide.html in your browser for all controls and troubleshooting.
@@ -93,6 +100,8 @@ def make_release(stage, out, edition):
     require(b"UI recomposition" in dll, "Missing UI support")
     for n in NOTICES | ({"RenoDX-LICENSE.txt"} if reno else set()):
         files["Licenses/" + n] = (stage/"DaysGoneDLSS"/n).read_bytes()
+    require(b"Copyright (c) 2026 Bustanity" in files["Licenses/LICENSE"],
+            "Missing the original Days Gone DLSS copyright")
     files["START-HERE.txt"] = instructions(edition)
     files["Runtime-Terms.txt"] = (ROOT/"docs/Runtime-Terms.txt").read_bytes()
     guide = (ROOT/"docs/Guide.html").read_text(encoding="utf-8")
@@ -101,6 +110,8 @@ def make_release(stage, out, edition):
              if reno else "This ZIP uses the game’s color processing. It works without RenoDX.")
     guide = guide.replace("<p><strong>Both editions", "<p><strong>" + intro + "</strong></p>\n<p><strong>Both editions")
     files["Guide.html"] = guide.encode("utf-8")
+    for name in ("START-HERE.txt", "Guide.html", "Runtime-Terms.txt"):
+        require(b"Bustanity" in files[name], f"Missing original author credit in {name}")
     files["SHA256SUMS.txt"] = "".join(
         f"{sha(data)}  {name}\n" for name, data in sorted(files.items())
     ).encode("ascii")

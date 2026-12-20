@@ -1,5 +1,11 @@
 # Release history
 
+Display Edition extends [Bustanity’s Days Gone DLSS 1.7.2](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477). That release already supported DLSS Super Resolution, DLAA, DLSS Frame Generation up to 6× and Dynamic, Reflex, game-derived motion vectors and ReShade settings. The entries below cover the changes made for this edition.
+
+## 1.7.2-display.3 packaging revision 1
+
+- Added the original author and upstream project link to the start of the README, installation instructions and guide. Included the original copyright notices in the repository. The mod binaries and settings are unchanged.
+
 ## 1.7.2-display.3
 
 - Added full-resolution UI opacity for DLAA and Super Resolution. Streamline receives depth, motion, color without the HUD, and a single-channel UI mask. Frame Generation requests UI recomposition for the enhanced interface path.

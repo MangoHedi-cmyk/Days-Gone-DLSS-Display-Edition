@@ -1,4 +1,7 @@
 Days Gone DLSS | Runtime terms and notices | v1.7.2-display.3
+Original Days Gone DLSS by Bustanity. Copyright (c) 2026 Bustanity.
+This unofficial Display Edition is based on version 1.7.2.
+The original MIT license is in Licenses/LICENSE in the ZIP.
 NVIDIA RTX | NVIDIA DLSS and NGX | NVIDIA Reflex | NVIDIA Streamline
 
 This software contains source code provided by NVIDIA Corporation.
