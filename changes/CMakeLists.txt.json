@@ -1,6 +1,6 @@
 {
   "base_sha256": "9eaad151fe47b03788a3aa3d113769d36d50d7031c230e5a3cc1427cad2855d4",
-  "result_sha256": "aba79acb3299286026a1fb56207da9f80ee1762c75a6e2cb12d89200d1d87d40",
+  "result_sha256": "4a046da5a77902685a9775098196bf233a4bec084a3f8bac6f4a1b0f9651a468",
   "edits": [
     {
       "from": 2,
@@ -170,6 +170,17 @@
         "    target_compile_definitions(display_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)\n",
         "    target_compile_options(display_tests PRIVATE /W4 /WX /permissive- /utf-8)\n",
         "    add_test(NAME display_settings COMMAND display_tests)\n",
+        "    add_executable(handoff_tests tests/handoff_tests.cpp)\n",
+        "    target_include_directories(handoff_tests PRIVATE src)\n",
+        "    target_compile_features(handoff_tests PRIVATE cxx_std_20)\n",
+        "    target_compile_options(handoff_tests PRIVATE /W4 /WX /permissive- /utf-8)\n",
+        "    add_test(NAME handoff_cadence COMMAND handoff_tests)\n",
+        "    add_executable(queue_probe EXCLUDE_FROM_ALL tests/queue_probe.cpp)\n",
+        "    target_include_directories(queue_probe PRIVATE src)\n",
+        "    target_compile_features(queue_probe PRIVATE cxx_std_20)\n",
+        "    target_compile_definitions(queue_probe PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)\n",
+        "    target_compile_options(queue_probe PRIVATE /W4 /WX /permissive- /utf-8)\n",
+        "    target_link_libraries(queue_probe PRIVATE d3d12)\n",
         "    add_executable(reno_tests tests/reno_tests.cpp)\n",
         "    target_include_directories(reno_tests PRIVATE src \"${GENERATED_DIR}\")\n",
         "    target_compile_features(reno_tests PRIVATE cxx_std_20)\n",

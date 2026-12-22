@@ -1,6 +1,6 @@
 {
   "base_sha256": "9a5aee3e745c859384e4304c724363acdf2c58c082b0aecca013536958873f53",
-  "result_sha256": "b2d978d45e1dcc1cc343a66bb2f69cb9b609cabeaa8bd72bb64f03a03a6fc2cf",
+  "result_sha256": "d7ee15cd99355d63e0db6f388b8b8d82dcf8fb12ae147a8dfad3c86b00bac0ed",
   "edits": [
     {
       "from": 7,
@@ -14,9 +14,9 @@
       "to": 22,
       "insert": [
         "#if DG_WITH_RENODX\n",
-        "    \"Display.5 for RenoDX | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F8. See Credits in the ReShade panel.\";\n",
+        "    \"Display.6 for RenoDX | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F8. See Credits in the ReShade panel.\";\n",
         "#else\n",
-        "    \"Display.5 Standard | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F8. See Credits in the ReShade panel.\";\n",
+        "    \"Display.6 Standard | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F8. See Credits in the ReShade panel.\";\n",
         "#endif\n"
       ]
     },

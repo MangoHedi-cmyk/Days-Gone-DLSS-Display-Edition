@@ -1,0 +1,13 @@
+{
+  "base_sha256": "d2817dae112c8e8b407d0f70a94b486db58ac844d5538c50f78176a28a3a3e64",
+  "result_sha256": "58d68bbdc688195cf9fa946ddbbd476eb24167fc28ee527b98c6eb45357656ba",
+  "edits": [
+    {
+      "from": 26,
+      "to": 26,
+      "insert": [
+        "std::string handoffReport();\n"
+      ]
+    }
+  ]
+}

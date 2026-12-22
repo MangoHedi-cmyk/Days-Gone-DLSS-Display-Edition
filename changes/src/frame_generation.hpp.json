@@ -1,6 +1,6 @@
 {
   "base_sha256": "86976a03fd1da53dc95f1ddb9a1ce0b633520ceebab4a51920db05486820d7e7",
-  "result_sha256": "2674d9a826dc38ac25497faf686ffdf99ef4ed71d6352d6864e54d0083b96188",
+  "result_sha256": "8205465fdbde5b6a6439a1add01f0870455d5f2109cf586cbc5962c92ff3a164",
   "edits": [
     {
       "from": 12,
@@ -8,6 +8,13 @@
       "insert": [
         "\n",
         "namespace days_gone_dlss::upscaler { struct Settings; }\n"
+      ]
+    },
+    {
+      "from": 35,
+      "to": 35,
+      "insert": [
+        "    bool smoothHandoff{true};\n"
       ]
     },
     {
@@ -38,6 +45,7 @@
         "bool tag(ID3D12GraphicsCommandList* list, const Inputs& inputs, ID3D12Resource* depth, ID3D12Resource* motion,\n",
         "    ID3D12Resource* hudless, ID3D12Resource* uiAlpha) noexcept;\n",
         "bool needsTags() noexcept;\n",
+        "unsigned handoffMultiplier(const Inputs& inputs) noexcept;\n",
         "void beforeResize() noexcept;\n"
       ]
     },

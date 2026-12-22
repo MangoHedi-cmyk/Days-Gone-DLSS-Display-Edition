@@ -1,19 +1,34 @@
 {
   "base_sha256": "6eb1296af1a3cc8916128baa0ea1de7c23d1df96f71ccfa8a02c53fc4b224766",
-  "result_sha256": "c32312e044a2f5408fc05925c236f8c23e23b83acacac0aba452ec29188dc936",
+  "result_sha256": "76f1f2b9fe2073e2921caafd846f501828cbf2eb1292ea02e830f7680d2ebeac",
   "edits": [
+    {
+      "from": 3,
+      "to": 3,
+      "insert": [
+        "#include \"handoff_queue.hpp\"\n"
+      ]
+    },
+    {
+      "from": 50,
+      "to": 50,
+      "insert": [
+        "handoff::Counters handoffStats;\n"
+      ]
+    },
     {
       "from": 237,
       "to": 238,
       "insert": [
-        "    void copyFrame(frame_generation::Inputs& inputs);\n"
+        "    void copyFrame(frame_generation::Inputs& inputs, bool allowHandoff);\n"
       ]
     },
     {
       "from": 275,
       "to": 276,
       "insert": [
-        "    SharedInput depth, motion, hudless, uiAlpha;\n"
+        "    SharedInput depth, motion, hudless, uiAlpha;\n",
+        "    handoff::QueueGate gate{handoffStats};\n"
       ]
     },
     {
@@ -117,6 +132,28 @@
       ]
     },
     {
+      "from": 340,
+      "to": 340,
+      "insert": [
+        "    if (presentRoute == Route::Streamline && presentQueue.Get() != copyQueue.Get())\n",
+        "        gate.start(device12.Get());\n"
+      ]
+    },
+    {
+      "from": 344,
+      "to": 344,
+      "insert": [
+        "    gate.stop();\n"
+      ]
+    },
+    {
+      "from": 461,
+      "to": 461,
+      "insert": [
+        "        gate.reset();\n"
+      ]
+    },
+    {
       "from": 463,
       "to": 463,
       "insert": [
@@ -125,17 +162,18 @@
     },
     {
       "from": 493,
-      "to": 494,
+      "to": 495,
       "insert": [
         "    auto inputs = std::exchange(submittedFrame, std::nullopt).value_or(frame_generation::Inputs{});\n",
-        "    if (presentRoute == Route::Streamline && !frame_generation::needsTags()) inputs.valid = false;\n"
+        "    if (presentRoute == Route::Streamline && !frame_generation::needsTags()) inputs.valid = false;\n",
+        "    try { copyFrame(inputs, !interval && !(flags & (DXGI_PRESENT_DO_NOT_WAIT | DXGI_PRESENT_RESTART))); }\n"
       ]
     },
     {
       "from": 510,
       "to": 511,
       "insert": [
-        "void SwapChain::copyFrame(frame_generation::Inputs& inputs)\n"
+        "void SwapChain::copyFrame(frame_generation::Inputs& inputs, bool allowHandoff)\n"
       ]
     },
     {
@@ -192,8 +230,20 @@
         "    // The copy is already ordered on the same queue. Keep the fence for separate queues.\n",
         "    if (presentQueue.Get() != copyQueue.Get())\n",
         [
+          738,
+          "    ",
+          "\n"
+        ],
+        [
           559,
           "        ",
+          "\n"
+        ],
+        "        gate.submit(presentQueue.Get(), fence12.Get(), copied,\n",
+        "            allowHandoff ? frame_generation::handoffMultiplier(inputs) : 0u);\n",
+        [
+          742,
+          "    ",
           "\n"
         ]
       ]
@@ -203,6 +253,30 @@
       "to": 687,
       "insert": [
         "    setStatus(level::info, fsr ? \"Presenting through Direct3D 12 for FSR.\" : \"Presenting through Direct3D 12 for NVIDIA Streamline.\");\n"
+      ]
+    },
+    {
+      "from": 737,
+      "to": 737,
+      "insert": [
+        "std::string handoffReport()\n",
+        [
+          738,
+          "",
+          "\n"
+        ],
+        "    const auto& stats = handoffStats;\n",
+        "    if (!stats.available) return \" Handoff smoothing unavailable.\";\n",
+        "    return \" Handoff totals: \" + std::to_string(stats.samples.load()) + \" samples, \"\n",
+        "        + std::to_string(stats.scheduled.load()) + \" deadlines, \" + std::to_string(stats.held.load())\n",
+        "        + \" early copies held for \" + std::to_string(stats.heldUs.load()) + \" us total, \"\n",
+        "        + std::to_string(stats.missed.load()) + \" late wakeups, \" + std::to_string(stats.bypassed.load()) + \" busy skips.\";\n",
+        [
+          742,
+          "",
+          "\n"
+        ],
+        "\n"
       ]
     }
   ]

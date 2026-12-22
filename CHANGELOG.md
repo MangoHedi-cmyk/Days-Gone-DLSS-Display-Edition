@@ -2,6 +2,11 @@
 
 Display Edition extends [Bustanity’s Days Gone DLSS 1.7.2](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477). That release already supported DLSS Super Resolution, DLAA, DLSS Frame Generation up to 6× and Dynamic, Reflex, game-derived motion vectors and ReShade settings. The entries below cover the changes made for this edition.
 
+## 1.7.2-display.6
+
+- Added experimental frame smoothing for steady gameplay above 100 displayed FPS with Reflex at 1× and 2×. The presentation queue can hold an early copy briefly while the next frame starts rendering.
+- Added timing counters to the existing render checks and a live diagnostic switch. The current FPS limit, graphics settings, F8 shortcut and 3× through 6× modes stay unchanged.
+
 ## 1.7.2-display.5
 
 - Press F8 to open or close the NVIDIA panel. This leaves F7 available for MSI Afterburner.

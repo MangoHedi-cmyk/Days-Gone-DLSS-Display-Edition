@@ -4,12 +4,12 @@ An unofficial fork of [**Bustanity’s Days Gone DLSS 1.7.2**](https://github.co
 
 Bustanity built the DLSS, DLAA, Frame Generation, Reflex and motion-vector integration. This fork brings the controls into **Options → Display**, adds a sharpness slider and separate Reflex settings, and offers a RenoDX-compatible edition.
 
-## 1. Choose one Display.5 ZIP
+## 1. Choose one Display.6 ZIP
 
 | If you play Days Gone… | Installation archive |
 | --- | --- |
-| With the game’s original colors | `DaysGone-DLSS-Standard-v1.7.2-display.5.zip` |
-| With RenoDX for Days Gone | `DaysGone-DLSS-RenoDX-v1.7.2-display.5.zip` |
+| With the game’s original colors | `DaysGone-DLSS-Standard-v1.7.2-display.6.zip` |
+| With RenoDX for Days Gone | `DaysGone-DLSS-RenoDX-v1.7.2-display.6.zip` |
 
 Use **Days Gone 1.13 on Steam** (build `19221447`), 64-bit Windows and a GeForce RTX GPU. Both ZIPs include DLSS and Frame Generation **310.9.16** and Streamline **2.14.16**.
 
@@ -25,7 +25,7 @@ Download [**ReShade 6.9.1 with full add-on support**](https://reshade.me/downloa
 
 1. Right-click the ZIP you downloaded and select **Extract All**.
 2. Open the extracted `Win64` folder. Copy **all nine files inside it** into the game folder from step 2. `DaysGoneDLSS.addon64` and `DaysGone.exe` should be side by side.
-3. **RenoDX edition only** — Put [**renodx-daysgone.addon64**](https://github.com/OopyDoopy/renodx/releases/download/snapshot/renodx-daysgone.addon64) in the same folder. Use version **0.2026.1214.0920**. If it’s already installed, keep that one copy.
+3. **RenoDX edition only** — Put [**renodx-daysgone.addon64**](https://github.com/OopyDoopy/renodx/releases/download/snapshot/renodx-daysgone.addon64) in the same folder. We used **0.2026.1221.0624** and **0.2026.1214.0920**. Keep just one copy.
 
 When updating, keep your existing `DaysGoneDLSS.ini` to retain your settings.
 
@@ -36,6 +36,8 @@ Launch through Steam. Open **Options → Display** and scroll below **Apply**. C
 For Frame Generation, enable **Hardware-accelerated GPU scheduling** in Windows and restart your PC if you changed it. Choose **1×** to turn generation off. Use **2×** on RTX 40 or a supported mode up to **6×** on RTX 50. Close the menu to see the effect.
 
 The optional **Reflex FPS Limit** is in **Options → Display** and **F8**. It requires Reflex **On** or **On + Boost**. Leave the limit **Off** if another limiter is active. The mod applies the interval through Reflex once per simulation frame. With Frame Generation enabled, displayed FPS can differ from the selected value.
+
+Display.6 automatically smooths early frames during steady high-FPS gameplay with Reflex at 1× or 2× on supported hardware. This experimental feature can add a small delay to early frames. See the [test notes](docs/TESTING.md) to compare it on and off.
 
 ---
 

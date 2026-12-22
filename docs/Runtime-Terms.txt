@@ -1,4 +1,4 @@
-Days Gone DLSS | Runtime terms and notices | v1.7.2-display.5
+Days Gone DLSS | Runtime terms and notices | v1.7.2-display.6
 Original Days Gone DLSS by Bustanity. Copyright (c) 2026 Bustanity.
 Display Edition is an unofficial fork of version 1.7.2, developed under
 the direction of MangoHedi-cmyk with implementation assistance from

@@ -1,6 +1,6 @@
 {
   "base_sha256": "3d4290f5c86a197e7d67a403e2c2d0c02f41b1dd00d5ee464c4b0f6373a010f6",
-  "result_sha256": "298581c12e3cab6cd66ea9b14cfd0b4ded753da7f0741f9c794176ef15e5d54b",
+  "result_sha256": "7b10248c3807f0c1d532975923a28350e1b01db98a02ad413a84d52cab2b6083",
   "edits": [
     {
       "from": 2,
@@ -475,6 +475,22 @@
       "to": 415,
       "insert": [
         "    return attached && !menuOpen && generationError.empty() && canGenerate(requested.load(), maxMultiplier, dynamicSupported);\n",
+        [
+          481,
+          "",
+          "\n"
+        ],
+        "\n",
+        "unsigned handoffMultiplier(const Inputs& inputs) noexcept\n",
+        [
+          477,
+          "",
+          "\n"
+        ],
+        "    if (!inputs.smoothHandoff || !attached || menuOpen || !inputs.frame || inputs.reset\n",
+        "        || settingFailed || appliedReflex == Reflex::Off || applied != requested.load()) return 0;\n",
+        "    if (applied == FrameGeneration::Off) return 1;\n",
+        "    return applied == FrameGeneration::X2 && inputs.valid && needsTags() ? 2u : 0u;\n",
         [
           481,
           "",

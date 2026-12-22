@@ -1,12 +1,19 @@
 {
   "base_sha256": "78c422ce2c0d8c99a0a02f8b10f5a6c7ec2b6c07bc26d4380e926f46d0e22658",
-  "result_sha256": "91740f5ff93f6199221f430c5d5800eed49eb6815dc509ded16c51b04c76e58f",
+  "result_sha256": "8ef023b2c85bc906add744f945abaff1990f829497109627f9136a498f8e15bb",
   "edits": [
     {
       "from": 17,
       "to": 17,
       "insert": [
         "namespace reshade::api { struct effect_runtime; }\n"
+      ]
+    },
+    {
+      "from": 27,
+      "to": 27,
+      "insert": [
+        "    bool smoothHandoff{true};\n"
       ]
     },
     {

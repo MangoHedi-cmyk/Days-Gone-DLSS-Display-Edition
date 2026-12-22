@@ -1,7 +1,14 @@
 {
   "base_sha256": "87c03f55fe66dddbca9beef8daad95d2b088ed3d04f450a0be8fa079ac6f0204",
-  "result_sha256": "facf642dd0cf6e1f95381717def5da53732d148e60fed8bc5f3e53c887c2e243",
+  "result_sha256": "ac6a013bedd4906918af1c94d7fccd80dbd536b7937ed3c51d6313caeb923f0c",
   "edits": [
+    {
+      "from": 1,
+      "to": 1,
+      "insert": [
+        "#include \"presenter.hpp\"\n"
+      ]
+    },
     {
       "from": 2,
       "to": 2,
@@ -435,9 +442,9 @@
       "to": 1688,
       "insert": [
         "#if DG_WITH_RENODX\n",
-        "    log(\"Display.5 RenoDX edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
+        "    log(\"Display.6 RenoDX edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
         "#else\n",
-        "    log(\"Display.5 Standard edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
+        "    log(\"Display.6 Standard edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
         "    if (GetModuleHandleW(L\"renodx-daysgone.addon64\"))\n",
         "        throw std::runtime_error(\"RenoDX Days Gone is active. Install the RenoDX edition of Days Gone DLSS.\");\n",
         "#endif\n"
@@ -504,6 +511,28 @@
       ]
     },
     {
+      "from": 2038,
+      "to": 2038,
+      "insert": [
+        "        else if (key == \"smooth_handoff\") options.smoothHandoff = value != 0;\n"
+      ]
+    },
+    {
+      "from": 2110,
+      "to": 2111,
+      "insert": [
+        "        + \", full-resolution AO \" + std::to_string(options.fullResolutionAmbientOcclusion)\n",
+        "        + \", handoff smoothing \" + std::to_string(options.smoothHandoff) + \".\");\n"
+      ]
+    },
+    {
+      "from": 2116,
+      "to": 2116,
+      "insert": [
+        "    inputs.smoothHandoff = currentDiagnostics().smoothHandoff;\n"
+      ]
+    },
+    {
       "from": 2130,
       "to": 2130,
       "insert": [
@@ -538,7 +567,7 @@
         "                + \", \" + (hdrOutput ? \"HDR\" : \"SDR\") + \", DLSS passes \" + std::to_string(evaluations)\n",
         "                + \", depth/motion \" + std::to_string(frame.motion) + \", HUD-free \" + std::to_string(frame.hudless)\n",
         "                + \", camera \" + std::to_string(lastUsedView.cameraKnown) + \", generation: \"\n",
-        "                + (frame_generation::running() ? frame_generation::status() : \"Streamline inactive.\"));\n",
+        "                + (frame_generation::running() ? frame_generation::status() + presenter::handoffReport() : \"Streamline inactive.\"));\n",
         [
           2232,
           "        ",
