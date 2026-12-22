@@ -1,6 +1,6 @@
 {
   "base_sha256": "9eaad151fe47b03788a3aa3d113769d36d50d7031c230e5a3cc1427cad2855d4",
-  "result_sha256": "0c04e654fec1b8cafceb91239fa9d28be5e3a80fa7950c6f14dfcbfdc7960739",
+  "result_sha256": "aba79acb3299286026a1fb56207da9f80ee1762c75a6e2cb12d89200d1d87d40",
   "edits": [
     {
       "from": 2,
@@ -163,6 +163,7 @@
         "    add_test(NAME native_slider COMMAND menu_tests)\n",
         "    add_test(NAME native_no_slider COMMAND menu_tests missing)\n",
         "    add_test(NAME native_append_rollback COMMAND menu_tests 14)\n",
+        "    add_test(NAME native_pacing_row_rollback COMMAND menu_tests 16)\n",
         "    add_executable(display_tests tests/display_tests.cpp src/upscaler_settings.cpp)\n",
         "    target_include_directories(display_tests PRIVATE src)\n",
         "    target_compile_features(display_tests PRIVATE cxx_std_20)\n",

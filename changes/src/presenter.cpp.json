@@ -1,6 +1,6 @@
 {
   "base_sha256": "6eb1296af1a3cc8916128baa0ea1de7c23d1df96f71ccfa8a02c53fc4b224766",
-  "result_sha256": "83324bf031802b6428ea4aee94d86c3127dbbda2f4e49ee8cbcc5262a2746fa2",
+  "result_sha256": "c32312e044a2f5408fc05925c236f8c23e23b83acacac0aba452ec29188dc936",
   "edits": [
     {
       "from": 237,
@@ -181,6 +181,19 @@
         [
           742,
           "    ",
+          "\n"
+        ]
+      ]
+    },
+    {
+      "from": 559,
+      "to": 560,
+      "insert": [
+        "    // The copy is already ordered on the same queue. Keep the fence for separate queues.\n",
+        "    if (presentQueue.Get() != copyQueue.Get())\n",
+        [
+          559,
+          "        ",
           "\n"
         ]
       ]

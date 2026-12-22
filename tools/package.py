@@ -5,7 +5,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = "v1.7.2-display.3"
+TAG = "v1.7.2-display.4"
 ADDON = "DaysGoneDLSS.addon64"
 CONFIG = "DaysGoneDLSS.ini"
 SHA = {
@@ -74,6 +74,9 @@ Copyright (c) 2026 Bustanity. See Licenses/LICENSE and Runtime-Terms.txt.
    in Windows and restart your PC if you changed it. Choose 1x for off,
    2x on RTX 40 or a supported mode up to 6x on RTX 50.
 
+   Reflex FPS Limit is optional. Use Reflex On or On + Boost.
+   Leave the limit off if you already use another limiter.
+
 Open Guide.html for a folder example and the download links.
 This software contains source code provided by NVIDIA Corporation.
 """.encode("utf-8")
@@ -100,9 +103,11 @@ def make_release(stage, out, edition):
     clean = (ROOT/"additions"/CONFIG).read_bytes().replace(b"\r\n", b"\n")
     require(files["Win64/" + CONFIG].replace(b"\r\n", b"\n") == clean, "Non-default INI")
     dll = files["Win64/" + ADDON]
-    require(f"Display.3 {edition} edition.".encode() in dll, "Wrong edition or version")
+    require(f"Display.4 {edition} edition.".encode() in dll, "Wrong edition or version")
     require((b"psychotm_test11" in dll) == reno, "Wrong color transform")
     require(b"UI recomposition" in dll, "Missing UI support")
+    require(b"reflex_limit_fps=0" in clean and b"reflex_limit_fps" in dll and
+            "REFLEX FPS LIMIT".encode("utf-16le") in dll and b"Reflex FPS limit" in dll, "Check Reflex pacing")
     for n in NOTICES | ({"RenoDX-LICENSE.txt"} if reno else set()):
         files["Licenses/" + n] = (stage/"DaysGoneDLSS"/n).read_bytes()
     require(b"Copyright (c) 2026 Bustanity" in files["Licenses/LICENSE"],

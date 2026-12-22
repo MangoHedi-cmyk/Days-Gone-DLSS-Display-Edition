@@ -1,6 +1,6 @@
 {
   "base_sha256": "512382a6cd09608bbe16a1bc1baf875778facf299bf44c2df8b9dcc3780c5213",
-  "result_sha256": "6b00e2f79d79d6ada7354261f7ba329f4c0c9216a69590dad3fe61efbdc9701a",
+  "result_sha256": "1526b4dc0b46415fb77385ef5cbb1664c1fcaa55cfc321b15d313c96d96fd55c",
   "edits": [
     {
       "from": 59,
@@ -42,6 +42,35 @@
           "\n"
         ],
         "\n"
+      ]
+    },
+    {
+      "from": 64,
+      "to": 64,
+      "insert": [
+        "    expect(!pacingInterval(0) && !pacingInterval(-1) && !pacingInterval(999) &&\n",
+        "        pacingInterval(100) == 10000 && pacingInterval(120) == 8333 && pacingInterval(165) == 6061,\n",
+        "        \"Reflex accepts only supported frame intervals, rounded to microseconds.\");\n",
+        "    write(path, \"quality=quality\\nframe_generation=2x\\nreflex=on\\nreflex_limit_fps=120\\nunknown_setting=1\\n\");\n",
+        "    auto active = loadSettings(path);\n",
+        "    expect(active.quality == Quality::Quality && active.frameGeneration == FrameGeneration::X2 &&\n",
+        "        active.reflex == Reflex::On && active.pacingFps == 120, \"An old INI preserves the selected modes.\");\n",
+        "    for (int rate : pacingRates)\n",
+        [
+          133,
+          "    ",
+          "\n"
+        ],
+        "        active.pacingFps = rate;\n",
+        "        saveSettings(path, active);\n",
+        "        expect(loadSettings(path) == active, \"Every FPS limit survives a restart with 2x and Reflex On.\");\n",
+        [
+          138,
+          "    ",
+          "\n"
+        ],
+        "    write(path, \"reflex_limit_fps=999\\n\");\n",
+        "    expect(loadSettings(path).pacingFps == 0, \"Invalid limits default to off.\");\n"
       ]
     },
     {

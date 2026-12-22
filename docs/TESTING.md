@@ -16,11 +16,13 @@ The reference PC used a GeForce RTX 5090, driver **621.47**, Windows build **10.
 
 ## Automated coverage
 
-Both configurations include the nine CTest cases. The native-widget fixture covers all 101 slider values, unavailable slider classes and rollback if row insertion fails. The settings tests check the saved options. Shader tests cover the standard and RenoDX composites, including transparent, fractional and opaque UI pixels in the R8 mask. The remaining upstream cases cover upscaler settings, ambient occlusion, ray-tracing capture and blue noise.
+Both Display.4 editions passed all ten CTest cases. Coverage includes all supported Reflex FPS limits, switching generation modes and rollback if the final pacing option cannot be inserted. The native-widget fixture covers all 101 slider values, unavailable slider classes and rollback if row insertion fails. The settings tests check the saved options. Shader tests cover the standard and RenoDX composites, including transparent, fractional and opaque UI pixels in the R8 mask. The remaining upstream cases cover upscaler settings, ambient occlusion, ray-tracing capture and blue noise.
 
 These checks do not establish which NVIDIA model ran. A successful driver override readback verifies the requested setting. Streamline accepting UI recomposition verifies the request. A presentation ratio measures the delivered multiplier. These are three different observations.
 
 ## Game checks
+
+Display.4 has not been measured in gameplay yet. The changes address frame presentation overhead. The mod leaves game animation timing unchanged. To compare pacing above 100 FPS, repeat the same route at 1× and 2× and compare the intervals between displayed frames at identical settings.
 
 - The RenoDX edition of Display.1 with DLSS 310.9.1 and Streamline 2.14.1 measured DLAA at 2× and 3× and Performance at 6×. Display.2 with DLSS 310.9.16 and Streamline 2.14.16 measured 2× at Quality. These observations only apply to those sessions.
 - Both Display.3 revision 2 builds passed all nine automated tests. In-game verification of this revision is pending. Preset B was selected in the test PC’s driver profile. The logs do not establish which Frame Generation model ran.

@@ -1,6 +1,6 @@
 {
   "base_sha256": "3171228eb650ca4e9821947c25abf69639159ade25b9f1e0ced13a5364ed7add",
-  "result_sha256": "0f1d2cc7a342bb4efba7c633032c7be57364ab6cba2c896de0ff4b1e8070d903",
+  "result_sha256": "81b578afc326fa0e662ef14aec765b2db443d9e61a76a5b25d35201a6c9c2772",
   "edits": [
     {
       "from": 25,
@@ -68,6 +68,19 @@
           "        ",
           "\n"
         ],
+        "        else if (key == \"reflex_limit_fps\")\n",
+        [
+          250,
+          "        ",
+          "\n"
+        ],
+        "            int fps{};\n",
+        "            if (number(value, fps)) settings.pacingFps = pacingRates[paceIndex(fps)];\n",
+        [
+          256,
+          "        ",
+          "\n"
+        ],
         "        else if (key == \"reflex\")\n",
         [
           250,
@@ -92,7 +105,8 @@
       "to": 242,
       "insert": [
         "            << \"\\nframe_generation=\" << FrameGenerationKeys[static_cast<std::size_t>(settings.frameGeneration)]\n",
-        "            << \"\\nreflex=\" << ReflexKeys[static_cast<std::size_t>(settings.reflex)] << '\\n';\n"
+        "            << \"\\nreflex=\" << ReflexKeys[static_cast<std::size_t>(settings.reflex)]\n",
+        "            << \"\\nreflex_limit_fps=\" << pacingRates[paceIndex(settings.pacingFps)] << '\\n';\n"
       ]
     }
   ]

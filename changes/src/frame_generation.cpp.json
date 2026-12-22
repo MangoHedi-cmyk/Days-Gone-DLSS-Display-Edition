@@ -1,6 +1,6 @@
 {
   "base_sha256": "3d4290f5c86a197e7d67a403e2c2d0c02f41b1dd00d5ee464c4b0f6373a010f6",
-  "result_sha256": "b29a51ae94c8398c05a704558febde68b5b2856e2587d258554bdbd2f483719a",
+  "result_sha256": "298581c12e3cab6cd66ea9b14cfd0b4ded753da7f0741f9c794176ef15e5d54b",
   "edits": [
     {
       "from": 2,
@@ -24,6 +24,8 @@
         "using upscaler::Reflex;\n",
         "std::atomic<FrameGeneration> requested{};\n",
         "std::atomic<Reflex> preference{};\n",
+        "std::atomic<unsigned> requestedPeriod{};\n",
+        "unsigned appliedPeriod{};\n",
         "std::atomic<bool> menuOpen{};\n"
       ]
     },
@@ -65,8 +67,11 @@
           "",
           "\n"
         ],
-        "    if (wanted == appliedReflex) return true;\n",
+        "    // Pace the simulation through Reflex. The driver meters the generated pictures.\n",
+        "    const unsigned period = wanted == Reflex::Off ? 0u : requestedPeriod.load();\n",
+        "    if (wanted == appliedReflex && period == appliedPeriod) return true;\n",
         "    sl::ReflexOptions options{};\n",
+        "    options.frameLimitUs = period;\n",
         "    options.mode = wanted == Reflex::Boost ? sl::ReflexMode::eLowLatencyWithBoost\n",
         "        : wanted == Reflex::On ? sl::ReflexMode::eLowLatency : sl::ReflexMode::eOff;\n",
         "    const auto result = api.setReflexOptions(options);\n",
@@ -88,7 +93,8 @@
           "\n"
         ],
         "    appliedReflex = wanted;\n",
-        "    log(\"Reflex \" + std::string(upscaler::label(wanted)) + \".\");\n",
+        "    appliedPeriod = period;\n",
+        "    log(\"Reflex \" + std::string(upscaler::label(wanted)) + \". Requested frame interval \" + std::to_string(period) + \" us.\");\n",
         [
           357,
           "    ",
@@ -622,6 +628,7 @@
           "    ",
           "\n"
         ],
+        "    requestedPeriod = upscaler::pacingInterval(settings.pacingFps);\n",
         "    preference = settings.reflex;\n",
         [
           481,

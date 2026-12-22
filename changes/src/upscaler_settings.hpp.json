@@ -1,7 +1,14 @@
 {
   "base_sha256": "7277d8908751894330b0a033bf127d469ad6506b2a968b8df7c6c36f1a80e5c9",
-  "result_sha256": "240925d2bad5d70f6bef6804e325e489279868fc971862aa7dabc32cda1d6f54",
+  "result_sha256": "1e0fc54e68af8b7d5bd9fe602396c8bc376c9b6d91f44ebfa4b9c64296c99d21",
   "edits": [
+    {
+      "from": 6,
+      "to": 6,
+      "insert": [
+        "#include <iterator>\n"
+      ]
+    },
     {
       "from": 19,
       "to": 19,
@@ -16,6 +23,13 @@
         "    // User preference for 1x. NVIDIA frame generation requires at least On, but switching\n",
         "    // back to 1x restores this preference even when it was Off.\n",
         "    Reflex reflex{Reflex::Off};\n"
+      ]
+    },
+    {
+      "from": 41,
+      "to": 41,
+      "insert": [
+        "    int pacingFps{}; // Zero leaves the Reflex limiter disabled.\n"
       ]
     },
     {
@@ -50,6 +64,37 @@
           "\n"
         ],
         "    return preference == Reflex::Off && usesDlssG(mode) ? Reflex::On : preference;\n",
+        [
+          61,
+          "",
+          "\n"
+        ],
+        "\n",
+        "inline constexpr int pacingRates[]{0, 48, 50, 55, 60, 65, 70, 72, 75, 78, 80, 82, 90, 95, 100, 110, 115,\n",
+        "    120, 125, 130, 135, 138, 140, 144, 150, 155, 157, 160, 165, 180, 200, 220, 237, 240};\n",
+        "\n",
+        "constexpr int paceIndex(int fps) noexcept\n",
+        [
+          21,
+          "",
+          "\n"
+        ],
+        "    for (int i = 0; i < static_cast<int>(std::size(pacingRates)); ++i)\n",
+        "        if (pacingRates[i] == fps) return i;\n",
+        "    return 0;\n",
+        [
+          61,
+          "",
+          "\n"
+        ],
+        "\n",
+        "constexpr unsigned pacingInterval(int fps) noexcept\n",
+        [
+          21,
+          "",
+          "\n"
+        ],
+        "    return paceIndex(fps) ? static_cast<unsigned>((1000000 + fps / 2) / fps) : 0u;\n",
         [
           61,
           "",

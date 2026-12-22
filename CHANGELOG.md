@@ -2,6 +2,13 @@
 
 Display Edition extends [Bustanity’s Days Gone DLSS 1.7.2](https://github.com/teemupynnonen/days-gone-dlss/tree/827b966f6f6bb392010b997ed315f2e8be31e477). That release already supported DLSS Super Resolution, DLAA, DLSS Frame Generation up to 6× and Dynamic, Reflex, game-derived motion vectors and ReShade settings. The entries below cover the changes made for this edition.
 
+## 1.7.2-display.4
+
+- Added an optional Reflex FPS limit to Display and F7. It defaults to Off. The three Reflex choices are Off, On and On + Boost. Frame Generation requires at least On.
+- Skipped the redundant presentation wait when copying and presenting share a queue. Separate queues keep their synchronization.
+- Stopped writing the extra scene and HUD textures at 1× in both DLAA and Super Resolution. Generated frames keep the full-resolution UI mask.
+- Tested menu changes, saved rates and rollback when the last option cannot be added.
+
 ## 1.7.2-display.3 revision 2
 
 - Identified Display Edition as an unofficial fork of Bustanity’s mod. Credited MangoHedi-cmyk for project direction and OpenAI Codex for implementation assistance in the documentation and in-game Credits panel.

@@ -1,6 +1,6 @@
 {
   "base_sha256": "f8dcf45de8c23d45c6a3cbeeae37f7d4ed2c2d5e6591ddbcd73235c8d9462e1d",
-  "result_sha256": "446f9a1efb8d2845175d09ab69a4574af3e412fe22277e398d73a85555a6fc34",
+  "result_sha256": "ad094bcbfd60e6ab7e26c8fc8b1ee06a778f234565e735727793dc00441a1f07",
   "edits": [
     {
       "from": 11,
@@ -126,7 +126,48 @@
           "\n"
         ],
         "    tooltip(\"Use Reflex with the game's TAA, DLAA or DLSS. Frame generation requires at least On.\\n\"\n",
-        "            \"On + Boost keeps GPU clocks high and may increase power use.\");\n"
+        "            \"On + Boost keeps GPU clocks high and may increase power use.\");\n",
+        [
+          191,
+          "    ",
+          "\n"
+        ],
+        "    const auto capLabel = [](int rate) { return rate ? std::to_string(rate) + \" FPS\" : std::string(\"Off\"); };\n",
+        "    if (ImGui::BeginCombo(\"Reflex FPS limit\", capLabel(wanted.pacingFps).c_str()))\n",
+        [
+          239,
+          "    ",
+          "\n"
+        ],
+        "        for (int rate : pacingRates)\n",
+        "            if (ImGui::Selectable(capLabel(rate).c_str(), wanted.pacingFps == rate))\n",
+        [
+          239,
+          "            ",
+          "\n"
+        ],
+        "                wanted.pacingFps = rate;\n",
+        [
+          176,
+          "                ",
+          "\n"
+        ],
+        [
+          245,
+          "            ",
+          "\n"
+        ],
+        [
+          147,
+          "        ",
+          "\n"
+        ],
+        [
+          245,
+          "    ",
+          "\n"
+        ],
+        "    tooltip(\"Optional frame pacing through Reflex. Requires On or On + Boost. Leave this off if another limiter is active.\");\n"
       ]
     },
     {

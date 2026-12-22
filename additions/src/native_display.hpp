@@ -25,14 +25,14 @@ std::uintptr_t intern(const wchar_t*);
 using dg::display_tab::detail::intern;
 #endif
 
-enum Row : int { Mode, Generation, Latency, Model, Sharpness, Scale, Bias, Count };
+enum Row : int { Mode, Generation, Latency, Model, Sharpness, Scale, Bias, Pacing, Count };
 inline constexpr int stock = 9;
-inline constexpr int lengths[Count]{7, 7, 3, 5, 101, 68, 61};
+inline constexpr int lengths[Count]{7, 7, 3, 5, 101, 68, 61, static_cast<int>(std::size(pacingRates))};
 inline constexpr Preset models[]{Preset::Default, Preset::J, Preset::K, Preset::L, Preset::M};
 using Values = std::array<int, Count>;
 inline constexpr const wchar_t* names[Count]{
     L"NVIDIA DLSS", L"FRAME GENERATION", L"NVIDIA REFLEX", L"DLSS PRESET",
-    L"DLSS SHARPNESS", L"CUSTOM SCALE", L"TEXTURE BIAS"
+    L"DLSS SHARPNESS", L"CUSTOM SCALE", L"TEXTURE BIAS", L"REFLEX FPS LIMIT"
 };
 inline constexpr const wchar_t* help[Count]{
     L"DLAA uses the native resolution. DLSS replaces anti-aliasing and overrides Render Scale. Off restores game AA and 1x. NVIDIA options save automatically.",
@@ -41,7 +41,8 @@ inline constexpr const wchar_t* help[Count]{
     L"Default lets DLSS choose the model. Select a letter to request a specific model.",
     L"Drag to set sharpening after DLAA or DLSS, or adjust with left and right. 0% turns sharpening off.",
     L"Render resolution as a percentage of the display resolution. Used only with DLSS set to Custom.",
-    L"Adjusts texture detail relative to the DLSS render scale. Negative values increase detail. The default is 0."
+    L"Adjusts texture detail relative to the DLSS render scale. Negative values increase detail. The default is 0.",
+    L"Optional frame pacing through Reflex. Requires On or On + Boost. Leave this off if another limiter is active."
 };
 inline const wchar_t* value_text(int row, int i, wchar_t (&number)[32]) noexcept {
     static constexpr const wchar_t* quality[]{L"OFF", L"DLAA", L"QUALITY", L"BALANCED", L"PERFORMANCE", L"ULTRA PERFORMANCE", L"CUSTOM"};
@@ -53,6 +54,10 @@ inline const wchar_t* value_text(int row, int i, wchar_t (&number)[32]) noexcept
     case Generation: return fg[i];
     case Latency: return reflex[i];
     case Model: return preset[i];
+    case Pacing:
+        if (!i) return L"OFF";
+        swprintf_s(number, L"%d FPS", pacingRates[i]);
+        break;
     case Bias: swprintf_s(number, L"%+.2f", (i - 40) / 20.0); break;
     default: swprintf_s(number, L"%d%%", i + (row == Scale ? 33 : 0)); break;
     }
@@ -68,7 +73,8 @@ inline Values describe(const Settings& s) noexcept {
         static_cast<int>(effectiveReflex(s.reflex, s.frameGeneration)), preset,
         std::clamp(static_cast<int>(std::lround(s.sharpness * 100)), 0, 100),
         std::clamp(static_cast<int>(std::lround(s.customScale * 100)) - 33, 0, 67),
-        std::clamp(static_cast<int>(std::lround(s.mipBiasOffset * 20)) + 40, 0, 60)
+        std::clamp(static_cast<int>(std::lround(s.mipBiasOffset * 20)) + 40, 0, 60),
+        paceIndex(s.pacingFps)
     };
 }
 inline void change(Settings& s, int row, int value) noexcept {
@@ -93,6 +99,7 @@ inline void change(Settings& s, int row, int value) noexcept {
     case Sharpness: s.sharpness = static_cast<float>(value) / 100; break;
     case Scale: s.customScale = static_cast<float>(value + 33) / 100; break;
     case Bias: s.mipBiasOffset = static_cast<float>(value - 40) / 20; break;
+    case Pacing: s.pacingFps = pacingRates[value]; break;
     }
 }
 
@@ -210,7 +217,7 @@ inline bool append(void* panel, void* box, ControlTypes types, const Values& val
 inline std::atomic<ULONGLONG> last_live{};
 inline std::mutex pending_lock;
 inline std::atomic<bool> dirty{};
-inline Values pending{-1,-1,-1,-1,-1,-1,-1};
+inline Values pending = [] { Values initial{}; initial.fill(-1); return initial; }();
 
 inline bool run(void* panel) {
 #if defined(DG_DISPLAY_FIXTURE)

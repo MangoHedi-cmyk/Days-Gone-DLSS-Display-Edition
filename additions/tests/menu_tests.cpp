@@ -20,8 +20,8 @@ Address intern(const wchar_t* s) {
     auto& x = m[s]; if (!x) x=m.size()+3; return x;
 }
 struct Obj {alignas(16) char d[2048]{};};
-Obj root, box, rows[16], stepper, slider, scroll, button, vt;
-void* rowptrs[16]{};
+Obj root, box, rows[stock + Count], stepper, slider, scroll, button, vt;
+void* rowptrs[stock + Count]{};
 int allocated{}, created{}, failAt=-1;
 int start{};
 void init() {
@@ -32,7 +32,7 @@ void init() {
   at<Address>(&button,0x18)=intern(L"OptionButton_C");
   at<void*>(&box,0x10)=&scroll; at<int>(&box,0x120)=stock;
   at<void*>(&root,0x248)=&box;
-  at<Array<void*>>(&root,0x250)={rowptrs,stock,16};
+  at<Array<void*>>(&root,0x250)={rowptrs,stock,stock + Count};
   at<void*>(&rows[0],0x10)=&stepper;
   at<void*>(&rows[0],0)=&vt;
   at<Address>(&vt,0x470)=base()+0x7DEAD0;
@@ -101,9 +101,10 @@ std::wstring valueShown(int i) {
 }
 void exercise() {
  assert(run(&root));
- assert(allocated==0&&created==7);
- assert(at<int>(&box,0x120)==16);
- assert(at<int>(&root,0x258)==16);
+ assert(allocated==0&&created==Count);
+ assert(at<int>(&box,0x120)==stock + Count);
+ assert(at<int>(&root,0x258)==stock + Count);
+ static_assert(lengths[Latency] == 3);
  assert(run(&root));
  for(int i=0;i<Count;++i) {
    auto w=rowptrs[stock+i];
@@ -112,13 +113,22 @@ void exercise() {
  }
  auto modify=[](int row,int index) {
    set(rowptrs[stock+row],index); assert(run(&root));dg::native_display::sync();assert(run(&root));
-   assert(allocated==0);assert(created==7);
+   assert(allocated==0);assert(created==Count);
  };
  modify(Generation,5);assert(valueShown(Generation)==L"6x");assert(valueShown(Mode)==L"DLAA");assert(valueShown(Latency)==L"ON");
  assert(at<float>(rowptrs[stock+Latency],0x2F4)==1);
  modify(Generation,0);assert(valueShown(Latency)==L"OFF");assert(at<float>(rowptrs[stock+Latency],0x2F4)==0);
  modify(Latency,2);modify(Generation,6);assert(valueShown(Latency)==L"ON + BOOST");modify(Mode,0);
  assert(valueShown(Generation)==L"1x (OFF)");assert(valueShown(Latency)==L"ON + BOOST");
+ modify(Pacing,paceIndex(120));assert(mocked.pacingFps==120 && valueShown(Pacing)==L"120 FPS");
+ for(int i=1;i<=6;++i) {
+   modify(Generation,i);
+   assert(mocked.pacingFps==120 && valueShown(Latency)==L"ON + BOOST");
+   assert(at<int>(rowptrs[stock+Latency],0x2D8)==2);
+ }
+ modify(Generation,0);assert(valueShown(Pacing)==L"120 FPS");
+ assert(at<int>(rowptrs[stock+Latency],0x2D8)==3);
+ modify(Pacing,0);assert(valueShown(Pacing)==L"OFF");
  for (int n=0; n<=100; ++n) {
    modify(Sharpness,n);
    assert(valueShown(Sharpness)==std::to_wstring(n)+L"%");
