@@ -16,7 +16,7 @@ The reference PC used a GeForce RTX 5090, driver **621.47**, Windows build **10.
 
 ## Automated coverage
 
-Both Display.6 editions passed all 11 CTest cases. The new cadence test covers high frame rates, steady deadlines, mode changes, slow or uneven delivery, menu resets and late worker wakeups. A separate headless D3D12 test exercised two command queues at 1× and 2×, verified copy ordering and checked shutdown with work outstanding. Live gameplay results for Display.6 are pending.
+Both Display.6 editions passed all 11 CTest cases. The new cadence test covers high frame rates, steady deadlines, mode changes, slow or uneven delivery, menu resets and late worker wakeups. A separate headless D3D12 test exercised two command queues at 1× and 2×, verified copy ordering and checked shutdown with work outstanding.
 
 ### Comparing frame smoothing
 
@@ -33,6 +33,10 @@ Both Display.4 editions passed all ten CTest cases. Coverage includes all suppor
 These checks do not establish which NVIDIA model ran. A successful driver override readback verifies the requested setting. Streamline accepting UI recomposition verifies the request. A presentation ratio measures the delivered multiplier. These are three different observations.
 
 ## Game checks
+
+The Display.6 RenoDX edition ran in game with HDR, DLSS Quality (2560 × 1440 to 3840 × 2160), Frame Generation at 2× and Reflex On + Boost. The game log recorded 2.00× presentation and confirmed that the smoothing code held early frames. The tester reported an improvement with some dips still visible. The log measures activity inside the mod. It cannot quantify the change in displayed frame times.
+
+Earlier captures showed recurring dips in Days Gone at both 1× and 2×. This update targets that existing high-FPS pacing issue. It leaves the game’s animation timing unchanged.
 
 Display.4 ran in Days Gone at 1× and 2×. The changes address frame presentation overhead. The mod leaves game animation timing unchanged. To compare pacing above 100 FPS, repeat the same route at 1× and 2× and compare the intervals between displayed frames at identical settings.
 

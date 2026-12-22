@@ -35,6 +35,7 @@ footer{font-size:14px;line-height:1.65;color:var(--soft);border-top:1px solid va
 <section>
 <h2><span>01</span>Find the game folder</h2>
 <p>Close Days Gone. In your Steam Library, right-click <strong>Days Gone</strong>. Select <strong>Manage → Browse local files</strong>. Open <strong>BendGame → Binaries → Win64</strong>. You should see <code>DaysGone.exe</code>. Leave this window open.</p>
+<p><strong>Updating from Display.3, .4 or .5?</strong> Extract the same edition you use now and replace only <code>DaysGoneDLSS.addon64</code> from its <code>Win64</code> folder. Keep your current settings file and continue to step 4.</p>
 </section>
 <section>
 <h2><span>02</span>Install ReShade 6.9.1</h2>
@@ -62,7 +63,7 @@ footer{font-size:14px;line-height:1.65;color:var(--soft);border-top:1px solid va
 <p>Launch Days Gone through Steam. Open <strong>Options → Display</strong> and scroll below <strong>Apply</strong>. Choose <strong>DLAA</strong> for native resolution or <strong>Quality</strong> for upscaling. Changes save automatically. Press <kbd>F8</kbd> to check which options are available.</p>
 <p>For Frame Generation, turn on <strong>Hardware-accelerated GPU scheduling</strong> in Windows and restart your PC if you changed it. Use <strong>1×</strong> to turn generation off, <strong>2×</strong> on RTX 40 or a supported mode up to <strong>6×</strong> on RTX 50. Close the menu to see the effect.</p>
 <p><strong>Reflex FPS Limit</strong> is optional. Use Reflex On or On + Boost. Leave this limit off when another limiter is active. With Frame Generation, displayed FPS can differ from the selected rate.</p>
-<p>Experimental frame smoothing works automatically with Reflex at 1× or 2× during steady gameplay above 100 FPS. It can delay early frames slightly. To compare, put <code>smooth_handoff=0</code> in <code>DaysGoneDLSS-diagnostics.ini</code> beside the add-on. Use <code>smooth_handoff=1</code> to enable it again.</p>
+<p>Days Gone can show uneven frame pacing at high FPS, including with Frame Generation off. Experimental smoothing can briefly hold early frames during steady gameplay above 100 FPS with Reflex at 1× or 2×. To compare, put <code>smooth_handoff=0</code> in <code>DaysGoneDLSS-diagnostics.ini</code> beside the add-on. Use <code>smooth_handoff=1</code> to enable it again.</p>
 </section>
 </main>
 <footer>

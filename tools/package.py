@@ -34,8 +34,7 @@ def instructions(edition):
     extra = (
         "\n   RENODX EDITION ONLY\n"
         "   We used Days Gone RenoDX 0.2026.1221.0624 and 0.2026.1214.0920.\n"
-        "   Put one copy of\n"
-        "   renodx-daysgone.addon64 in the same game folder. Download it here\n"
+        "   Put one copy of renodx-daysgone.addon64 in the same game folder.\n"
         "   https://github.com/OopyDoopy/renodx/releases/download/snapshot/renodx-daysgone.addon64\n"
         if edition == "RenoDX" else ""
     )
@@ -52,6 +51,11 @@ Copyright (c) 2026 Bustanity. See Licenses/LICENSE and Runtime-Terms.txt.
    Close Days Gone. In your Steam Library, right-click Days Gone.
    Choose Manage > Browse local files. Open BendGame\\Binaries\\Win64.
    Leave the folder containing DaysGone.exe open.
+
+   UPDATING FROM DISPLAY.3, .4 OR .5?
+   Extract the same edition you use now. From the ZIP's Win64 folder,
+   replace only DaysGoneDLSS.addon64. Keep your DaysGoneDLSS.ini
+   and continue to step 4.
 
 2. INSTALL RESHADE
    Use ReShade 6.9.1 with full add-on support. If you already have this

@@ -4,7 +4,7 @@ Display Edition extends [Bustanity’s Days Gone DLSS 1.7.2](https://github.com/
 
 ## 1.7.2-display.6
 
-- Added experimental frame smoothing for steady gameplay above 100 displayed FPS with Reflex at 1× and 2×. The presentation queue can hold an early copy briefly while the next frame starts rendering.
+- Added experimental smoothing for the uneven frame pacing players can encounter in Days Gone above 100 FPS, even with Frame Generation off. With Reflex at 1× or 2×, the presentation queue can briefly hold early frames during steady gameplay.
 - Added timing counters to the existing render checks and a live diagnostic switch. The current FPS limit, graphics settings, F8 shortcut and 3× through 6× modes stay unchanged.
 
 ## 1.7.2-display.5

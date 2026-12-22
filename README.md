@@ -4,12 +4,16 @@ An unofficial fork of [**Bustanity’s Days Gone DLSS 1.7.2**](https://github.co
 
 Bustanity built the DLSS, DLAA, Frame Generation, Reflex and motion-vector integration. This fork brings the controls into **Options → Display**, adds a sharpness slider and separate Reflex settings, and offers a RenoDX-compatible edition.
 
+## Updating from Display.3, .4 or .5
+
+Close the game. Download the same edition you use now and extract it. In `BendGame\Binaries\Win64`, replace **only `DaysGoneDLSS.addon64`** with the file from the new ZIP’s `Win64` folder. Keep your existing `DaysGoneDLSS.ini`. Press **F8** in game to open the panel. F7 is free for other tools.
+
 ## 1. Choose one Display.6 ZIP
 
 | If you play Days Gone… | Installation archive |
 | --- | --- |
-| With the game’s original colors | `DaysGone-DLSS-Standard-v1.7.2-display.6.zip` |
-| With RenoDX for Days Gone | `DaysGone-DLSS-RenoDX-v1.7.2-display.6.zip` |
+| With the game’s original colors | [Download Standard](https://github.com/MangoHedi-cmyk/Days-Gone-DLSS-Display-Edition/releases/download/v1.7.2-display.6/DaysGone-DLSS-Standard-v1.7.2-display.6.zip) |
+| With RenoDX for Days Gone | [Download RenoDX edition](https://github.com/MangoHedi-cmyk/Days-Gone-DLSS-Display-Edition/releases/download/v1.7.2-display.6/DaysGone-DLSS-RenoDX-v1.7.2-display.6.zip) |
 
 Use **Days Gone 1.13 on Steam** (build `19221447`), 64-bit Windows and a GeForce RTX GPU. Both ZIPs include DLSS and Frame Generation **310.9.16** and Streamline **2.14.16**.
 
@@ -37,7 +41,7 @@ For Frame Generation, enable **Hardware-accelerated GPU scheduling** in Windows 
 
 The optional **Reflex FPS Limit** is in **Options → Display** and **F8**. It requires Reflex **On** or **On + Boost**. Leave the limit **Off** if another limiter is active. The mod applies the interval through Reflex once per simulation frame. With Frame Generation enabled, displayed FPS can differ from the selected value.
 
-Display.6 automatically smooths early frames during steady high-FPS gameplay with Reflex at 1× or 2× on supported hardware. This experimental feature can add a small delay to early frames. See the [test notes](docs/TESTING.md) to compare it on and off.
+Days Gone can show uneven frame pacing at high frame rates, including with Frame Generation off. Display.6 adds experimental smoothing for this existing issue. With Reflex active at 1× or 2×, it can briefly hold early frames during steady gameplay above 100 FPS. See the [test notes](docs/TESTING.md) to compare it on and off.
 
 ---
 
