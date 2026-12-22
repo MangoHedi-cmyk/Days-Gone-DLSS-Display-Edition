@@ -36,7 +36,7 @@ inline constexpr const wchar_t* names[Count]{
 };
 inline constexpr const wchar_t* help[Count]{
     L"DLAA uses the native resolution. DLSS replaces anti-aliasing and overrides Render Scale. Off restores game AA and 1x. NVIDIA options save automatically.",
-    L"1x turns generation off. Higher modes enable Reflex and require DLAA or DLSS. Restart when enabling generation for the first time. F7 shows runtime status.",
+    L"1x turns generation off. Higher modes enable Reflex and require DLAA or DLSS. Restart when enabling generation for the first time. F8 shows runtime status.",
     L"Reduces input delay. Boost keeps GPU clocks high. Generation requires On or Boost. Returning to 1x restores your saved choice.",
     L"Default lets DLSS choose the model. Select a letter to request a specific model.",
     L"Drag to set sharpening after DLAA or DLSS, or adjust with left and right. 0% turns sharpening off.",
@@ -252,7 +252,7 @@ inline bool run(void* panel) {
     const ControlTypes types{at<void*>(sample, 0x10), findSlider(rows)};
     if (!types.slider) {
         stopped = true;
-        log("No native OptionSlider in this Display layout. Use the F7 controls.");
+        log("No native OptionSlider in this Display layout. Use the F8 controls.");
         return false;
     }
     // These are numeric identities only. Read live pointers from the panel on every tick.
@@ -263,7 +263,7 @@ inline bool run(void* panel) {
         last = describe(currentSettings());
         if (!append(panel, box, types, last, widgets)) {
             stopped = true;
-            log("Could not append the NVIDIA Display rows. Use F7.");
+            log("Could not append the NVIDIA Display rows. Use F8.");
             return false;
         }
         previous = reinterpret_cast<Address>(widgets.front());

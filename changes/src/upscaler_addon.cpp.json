@@ -1,6 +1,6 @@
 {
   "base_sha256": "9a5aee3e745c859384e4304c724363acdf2c58c082b0aecca013536958873f53",
-  "result_sha256": "70249df0f48d19133d78a2bbd26db1e6e85a0e9fbdad4dfdffb3cc1f5ba110f4",
+  "result_sha256": "b2d978d45e1dcc1cc343a66bb2f69cb9b609cabeaa8bd72bb64f03a03a6fc2cf",
   "edits": [
     {
       "from": 7,
@@ -14,9 +14,9 @@
       "to": 22,
       "insert": [
         "#if DG_WITH_RENODX\n",
-        "    \"Display.4 for RenoDX | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F7. See Credits in the ReShade panel.\";\n",
+        "    \"Display.5 for RenoDX | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F8. See Credits in the ReShade panel.\";\n",
         "#else\n",
-        "    \"Display.4 Standard | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F7. See Credits in the ReShade panel.\";\n",
+        "    \"Display.5 Standard | NVIDIA DLSS and NVIDIA Reflex. Options > Display or F8. See Credits in the ReShade panel.\";\n",
         "#endif\n"
       ]
     },
@@ -32,7 +32,7 @@
       "to": 176,
       "insert": [
         "            const bool installed = dg::display_tab::install(&dg::native_display::tick);\n",
-        "            upscaler::log(installed ? \"Display hooks installed for Steam 19221447.\" : \"Display hooks unavailable. Use F7.\");\n"
+        "            upscaler::log(installed ? \"Display hooks installed for Steam 19221447.\" : \"Display hooks unavailable. Use F8.\");\n"
       ]
     },
     {

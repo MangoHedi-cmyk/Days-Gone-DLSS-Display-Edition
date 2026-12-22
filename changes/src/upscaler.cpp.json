@@ -1,6 +1,6 @@
 {
   "base_sha256": "87c03f55fe66dddbca9beef8daad95d2b088ed3d04f450a0be8fa079ac6f0204",
-  "result_sha256": "b98c4e4b7a7b6eadc13b63c2afb674ad4c3e80f10712ae1491ee746c6fa09546",
+  "result_sha256": "facf642dd0cf6e1f95381717def5da53732d148e60fed8bc5f3e53c887c2e243",
   "edits": [
     {
       "from": 2,
@@ -435,9 +435,9 @@
       "to": 1688,
       "insert": [
         "#if DG_WITH_RENODX\n",
-        "    log(\"Display.4 RenoDX edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
+        "    log(\"Display.5 RenoDX edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
         "#else\n",
-        "    log(\"Display.4 Standard edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
+        "    log(\"Display.5 Standard edition. DLSS SDK 310.9.16, Streamline 2.14.16, UI recomposition requested.\");\n",
         "    if (GetModuleHandleW(L\"renodx-daysgone.addon64\"))\n",
         "        throw std::runtime_error(\"RenoDX Days Gone is active. Install the RenoDX edition of Days Gone DLSS.\");\n",
         "#endif\n"

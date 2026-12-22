@@ -5,7 +5,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = "v1.7.2-display.4"
+TAG = "v1.7.2-display.5"
 ADDON = "DaysGoneDLSS.addon64"
 CONFIG = "DaysGoneDLSS.ini"
 SHA = {
@@ -68,7 +68,7 @@ Copyright (c) 2026 Bustanity. See Licenses/LICENSE and Runtime-Terms.txt.
 4. START THE GAME
    Launch through Steam. Open Options > Display and scroll below Apply.
    Choose DLAA for native resolution or Quality for upscaling.
-   Changes save automatically. F7 shows your available modes.
+   Changes save automatically. F8 shows your available modes.
 
    For Frame Generation, turn on Hardware-accelerated GPU scheduling
    in Windows and restart your PC if you changed it. Choose 1x for off,
@@ -103,9 +103,12 @@ def make_release(stage, out, edition):
     clean = (ROOT/"additions"/CONFIG).read_bytes().replace(b"\r\n", b"\n")
     require(files["Win64/" + CONFIG].replace(b"\r\n", b"\n") == clean, "Non-default INI")
     dll = files["Win64/" + ADDON]
-    require(f"Display.4 {edition} edition.".encode() in dll, "Wrong edition or version")
+    require(f"Display.5 {edition} edition.".encode() in dll, "Wrong edition or version")
     require((b"psychotm_test11" in dll) == reno, "Wrong color transform")
     require(b"UI recomposition" in dll, "Missing UI support")
+    require(b"Close  [F8]" in dll and b"Options > Display or F8" in dll and
+            "F8 shows runtime status".encode("utf-16le") in dll and
+            b"[F7]" not in dll, "Check the NVIDIA panel shortcut")
     require(b"reflex_limit_fps=0" in clean and b"reflex_limit_fps" in dll and
             "REFLEX FPS LIMIT".encode("utf-16le") in dll and b"Reflex FPS limit" in dll, "Check Reflex pacing")
     for n in NOTICES | ({"RenoDX-LICENSE.txt"} if reno else set()):

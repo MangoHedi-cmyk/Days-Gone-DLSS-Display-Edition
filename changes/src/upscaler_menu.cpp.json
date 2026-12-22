@@ -1,6 +1,6 @@
 {
   "base_sha256": "f8dcf45de8c23d45c6a3cbeeae37f7d4ed2c2d5e6591ddbcd73235c8d9462e1d",
-  "result_sha256": "ad094bcbfd60e6ab7e26c8fc8b1ee06a778f234565e735727793dc00441a1f07",
+  "result_sha256": "614bcde6719e12d7d9e7f56765d6bb1bd5e70e8b406d56f29a0736baf7f246d0",
   "edits": [
     {
       "from": 11,
@@ -218,7 +218,7 @@
           "\n"
         ],
         "    if (hostOpen) { open = false; return; }\n",
-        "    if (runtime->is_key_pressed(VK_F7)) open = !open;\n",
+        "    if (runtime->is_key_pressed(VK_F8)) open = !open;\n",
         "    if (open && runtime->is_key_pressed(VK_ESCAPE)) open = false;\n",
         "    if (!showShortcut && !open) return;\n",
         "    const auto size = ImGui::GetIO().DisplaySize;\n",
@@ -281,7 +281,7 @@
           "            ",
           "\n"
         ],
-        "            if (ImGui::Button(\"Close  [F7]\")) open = false;\n",
+        "            if (ImGui::Button(\"Close  [F8]\")) open = false;\n",
         "            ImGui::TextDisabled(\"Changes save automatically. Generation pauses in menus.\");\n",
         "            ImGui::TextDisabled(\"NVIDIA DLSS / NVIDIA Reflex / NVIDIA Streamline\");\n",
         [
@@ -312,7 +312,7 @@
           "        ",
           "\n"
         ],
-        "            if (ImGui::Button(\"NVIDIA DLSS  /  REFLEX     [F7]\")) open = true;\n",
+        "            if (ImGui::Button(\"NVIDIA DLSS  /  REFLEX     [F8]\")) open = true;\n",
         "            if (ImGui::IsItemHovered()) runtime->block_input_next_frame();\n",
         [
           245,

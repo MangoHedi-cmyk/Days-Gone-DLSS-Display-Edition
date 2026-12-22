@@ -4,12 +4,12 @@ An unofficial fork of [**Bustanity’s Days Gone DLSS 1.7.2**](https://github.co
 
 Bustanity built the DLSS, DLAA, Frame Generation, Reflex and motion-vector integration. This fork brings the controls into **Options → Display**, adds a sharpness slider and separate Reflex settings, and offers a RenoDX-compatible edition.
 
-## 1. Choose one Display.4 ZIP
+## 1. Choose one Display.5 ZIP
 
 | If you play Days Gone… | Installation archive |
 | --- | --- |
-| With the game’s original colors | `DaysGone-DLSS-Standard-v1.7.2-display.4.zip` |
-| With RenoDX for Days Gone | `DaysGone-DLSS-RenoDX-v1.7.2-display.4.zip` |
+| With the game’s original colors | `DaysGone-DLSS-Standard-v1.7.2-display.5.zip` |
+| With RenoDX for Days Gone | `DaysGone-DLSS-RenoDX-v1.7.2-display.5.zip` |
 
 Use **Days Gone 1.13 on Steam** (build `19221447`), 64-bit Windows and a GeForce RTX GPU. Both ZIPs include DLSS and Frame Generation **310.9.16** and Streamline **2.14.16**.
 
@@ -31,11 +31,11 @@ When updating, keep your existing `DaysGoneDLSS.ini` to retain your settings.
 
 ## 5. Start the game
 
-Launch through Steam. Open **Options → Display** and scroll below **Apply**. Choose **DLAA** for native resolution or **Quality** for upscaling. Changes save automatically. Press **F7** to check which options are available.
+Launch through Steam. Open **Options → Display** and scroll below **Apply**. Choose **DLAA** for native resolution or **Quality** for upscaling. Changes save automatically. Press **F8** to check which options are available.
 
 For Frame Generation, enable **Hardware-accelerated GPU scheduling** in Windows and restart your PC if you changed it. Choose **1×** to turn generation off. Use **2×** on RTX 40 or a supported mode up to **6×** on RTX 50. Close the menu to see the effect.
 
-The optional **Reflex FPS Limit** is in **Options → Display** and **F7**. It requires Reflex **On** or **On + Boost**. Leave the limit **Off** if another limiter is active. The mod applies the interval through Reflex once per simulation frame. With Frame Generation enabled, displayed FPS can differ from the selected value.
+The optional **Reflex FPS Limit** is in **Options → Display** and **F8**. It requires Reflex **On** or **On + Boost**. Leave the limit **Off** if another limiter is active. The mod applies the interval through Reflex once per simulation frame. With Frame Generation enabled, displayed FPS can differ from the selected value.
 
 ---
 
